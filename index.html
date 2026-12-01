@@ -1054,20 +1054,23 @@
       }
 
       drawRRGChart();
-
+      
       const tbody = document.getElementById('rrgTableBody');
       if (!tbody) return;
-      tbody.innerHTML = '';
-      allSectors.forEach(function(sec) {
-        const qClass = sec.quadrant === 'Leading' ? 'text-green' : (sec.quadrant === 'Improving' ? 'text-blue' : (sec.quadrant === 'Weakening' ? 'text-amber' : 'text-red'));
-        tbody.innerHTML +=
-          '<tr>' +
-            '<td class="font-bold">' + sec.sector + '</td>' +
-            '<td>' + sec.rs_ratio + '</td>' +
-            '<td>' + sec.rs_momentum + '</td>' +
-            '<td class="font-bold ' + qClass + '">' + sec.quadrant + '</td>' +
+      const sectors = marketData.sector_rrg || [];
+      tbody.innerHTML = sectors.map(sec => {
+        const qClass = sec.quadrant === 'Leading' ? 'text-green'
+          : sec.quadrant === 'Improving' ? 'text-blue'
+          : sec.quadrant === 'Weakening' ? 'text-amber'
+          : 'text-red';
+        return '<tr>' +
+          '<td class="font-bold">' + sec.sector + '</td>' +
+          '<td>' + sec.rs_ratio + '</td>' +
+          '<td>' + sec.rs_momentum + '</td>' +
+          '<td class="font-bold ' + qClass + '">' + sec.quadrant + '</td>' +
           '</tr>';
-      });
+      }).join('');
+
     }
 
 
