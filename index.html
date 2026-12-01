@@ -28,7 +28,6 @@
     .hidden { display: none !important; }
     .container { max-width: 1360px; margin: 0 auto; padding: 20px; }
 
-    /* Header & Breadth Cards */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -53,13 +52,7 @@
     .stat-card .label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .stat-card .val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
 
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .tab-btn {
       background: var(--card);
       border: 1px solid var(--border);
@@ -69,16 +62,10 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .tab-btn:hover { background: #f1f5f9; }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
-    /* Cards & Controls */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -87,13 +74,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       margin-bottom: 18px;
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
       border: 1px solid var(--border);
@@ -104,7 +85,6 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
     }
     .btn:hover { background: #e2e8f0; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -123,7 +103,6 @@
     }
     input:focus, select:focus { outline: none; border-color: var(--primary); }
 
-    /* Search Dropdown */
     .search-wrap { position: relative; }
     #searchDropdown {
       position: absolute;
@@ -148,17 +127,9 @@
     }
     .drop-item:hover { background: #f8fafc; }
 
-    /* Screener Grid */
-    .screener-grid {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 1024px) {
-      .screener-grid { grid-template-columns: 1fr; }
-    }
+    .screener-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; }
+    @media (max-width: 1024px) { .screener-grid { grid-template-columns: 1fr; } }
 
-    /* Tables */
     .table-wrap {
       overflow-x: auto;
       max-height: 560px;
@@ -179,14 +150,9 @@
       border-bottom: 1px solid var(--border);
       z-index: 10;
     }
-    tbody td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-    }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tbody tr:hover { background: #f8fafc; cursor: pointer; }
 
-    /* Symbol Pill & Setup Badges */
     .sym-pill {
       display: inline-flex;
       align-items: center;
@@ -223,7 +189,6 @@
     .text-amber { color: var(--amber); }
     .font-bold { font-weight: 700; }
 
-    /* Canvas Wrapper */
     .canvas-wrap {
       background: #0f172a;
       border-radius: 12px;
@@ -234,7 +199,6 @@
     }
     canvas { max-width: 100%; height: auto; }
 
-    /* Positions Form */
     .pos-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -242,7 +206,6 @@
       margin-bottom: 18px;
     }
 
-    /* Login Gate */
     #loginGate {
       position: fixed;
       inset: 0;
@@ -259,13 +222,12 @@
       padding: 28px;
       width: 100%;
       max-width: 360px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
 <body>
 
-  <!-- OPTIONAL SHA-256 LOGIN OVERLAY -->
   <div id="loginGate" class="hidden">
     <div class="login-box">
       <h2 style="color:var(--primary);font-size:20px;font-weight:800;">My ChartsMaze</h2>
@@ -279,13 +241,12 @@
     </div>
   </div>
 
-  <!-- HEADER & MARKET BREADTH -->
   <header>
     <div class="brand">
       <h1>My ChartsMaze</h1>
       <p id="lastUpdated">Loading market data...</p>
     </div>
-    <div class="breadth-grid" id="breadthCards">
+    <div class="breadth-grid">
       <div class="stat-card"><div class="label">Stocks Scanned</div><div class="val" id="bTotal">-</div></div>
       <div class="stat-card"><div class="label">&gt; 20 EMA</div><div class="val" id="b20">-</div></div>
       <div class="stat-card"><div class="label">&gt; 50 EMA</div><div class="val" id="b50">-</div></div>
@@ -294,7 +255,6 @@
   </header>
 
   <div class="container">
-    <!-- NAVIGATION TABS -->
     <div class="nav-tabs">
       <button id="tab-screener" onclick="switchTab('screener')" class="tab-btn active">Stock Screener & Watchlists</button>
       <button id="tab-rrg" onclick="switchTab('rrg')" class="tab-btn">Sector RRG & Breadth</button>
@@ -302,7 +262,6 @@
       <button id="tab-positions" onclick="switchTab('positions')" class="tab-btn">My Positions & Exit Alerts</button>
     </div>
 
-    <!-- SECTION 1: STOCK SCREENER & WATCHLISTS -->
     <section id="sec-screener">
       <div class="card toolbar">
         <div class="pill-group" id="watchlistTabs"></div>
@@ -356,7 +315,6 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SECTOR RRG -->
     <section id="sec-rrg" class="hidden">
       <div class="card">
         <div class="toolbar" style="margin-bottom:14px;">
@@ -394,12 +352,11 @@
       </div>
     </section>
 
-    <!-- SECTION 3: IPO TRACKER -->
     <section id="sec-ipo" class="hidden">
       <div class="card">
         <h2 style="font-size:17px;font-weight:800;margin-bottom:4px;">Live & Upcoming Indian IPOs</h2>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Automatically updated daily from public Indian IPO feeds</p>
-        <div class="table-wrap">
+        <div class="table-wrap" style="max-height:none;">
           <table>
             <thead>
               <tr>
@@ -418,7 +375,6 @@
       </div>
     </section>
 
-    <!-- SECTION 4: POSITIONS & EXIT ALERTS -->
     <section id="sec-positions" class="hidden">
       <div class="card">
         <div class="toolbar" style="margin-bottom:16px;">
@@ -447,7 +403,7 @@
           <button type="submit" class="btn btn-primary">+ Add & Sync</button>
         </form>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="max-height:none;">
           <table>
             <thead>
               <tr>
@@ -472,7 +428,7 @@
     const GH_OWNER = 'manishk-art';
     const GH_REPO = 'MyChartMaze';
     const GH_PATH = 'positions.json';
-    const AUTH_HASH = ''; // Optional: paste 64-char SHA-256 hash of "username:password" to lock screen
+    const AUTH_HASH = '';
 
     let marketData = { stocks: [], sector_rrg: [], ipos: [], market_breadth: {} };
     let currentSetup = 'ALL';
@@ -482,19 +438,32 @@
       if (savedWl && typeof savedWl === 'object') {
         watchlists = savedWl;
       }
-    } catch (e) {}
-    if (!('Default Universe' in watchlists)) {
-      watchlists = Object.assign({ 'Default Universe': null }, watchlists);
-    }
-    let activeWatchlist = 'Default Universe';
+    } catch (err) {}
+    let activeWatchlist = Object.keys(watchlists)[0] || 'Default Universe';
     let positions = [];
     let fileSha = null;
     let hiddenSectors = new Set();
 
-    // --- OPTIONAL LOGIN GATE ---
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escAttr(str) {
+      return String(str == null ? '' : str)
+        .replace(/\/g, '\\')
+        .replace(/'/g, "\'");
+    }
+
     async function sha256(text) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return Array.from(new Uint8Array(buf)).map(function(b) {
+        return b.toString(16).padStart(2, '0');
+      }).join('');
     }
 
     async function handleLogin(e) {
@@ -514,9 +483,8 @@
       document.getElementById('loginGate').classList.remove('hidden');
     }
 
-    // --- TAB SWITCHING ---
     function switchTab(tab) {
-      ['screener', 'rrg', 'ipo', 'positions'].forEach(t => {
+      ['screener', 'rrg', 'ipo', 'positions'].forEach(function(t) {
         document.getElementById('sec-' + t).classList.add('hidden');
         document.getElementById('tab-' + t).classList.remove('active');
       });
@@ -525,7 +493,6 @@
       if (tab === 'rrg') renderRRG();
     }
 
-    // --- BREADTH ---
     function renderBreadth() {
       const b = marketData.market_breadth || {};
       const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
@@ -535,7 +502,6 @@
       document.getElementById('b200').innerText = b.above_200sma_pct !== undefined ? b.above_200sma_pct + '%' : '-';
     }
 
-    // --- WATCHLISTS & SCREENER ---
     function saveWatchlists() {
       localStorage.setItem('cm_watchlists', JSON.stringify(watchlists));
       renderWatchlistTabs();
@@ -544,18 +510,19 @@
 
     function renderWatchlistTabs() {
       const container = document.getElementById('watchlistTabs');
-      if (!container) return;
       container.innerHTML = '';
       const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
-      Object.keys(watchlists).forEach(name => {
+      Object.keys(watchlists).forEach(function(name) {
         const isActive = name === activeWatchlist;
-        const val = watchlists[name];
-        const count = !Array.isArray(val) ? allStocks.length : val.length;
-        const safeName = name.split("'").join("\'");
-        container.innerHTML += '<button onclick="selectWatchlist('' + safeName + '')" class="btn btn-sm ' + (isActive ? 'btn-primary' : '') + '">' + name + ' (' + count + ')</button>';
+        const listVal = watchlists[name];
+        const count = Array.isArray(listVal) ? listVal.length : allStocks.length;
+        container.innerHTML +=
+          '<button onclick="selectWatchlist('' + escAttr(name) + '')" class="btn btn-sm ' + (isActive ? 'btn-primary' : '') + '">' +
+          escHtml(name) + ' (' + count + ')</button>';
       });
       const delBtn = document.getElementById('deleteWlBtn');
-      if (activeWatchlist === 'Default Universe') {
+      const isDefault = !Array.isArray(watchlists[activeWatchlist]);
+      if (isDefault) {
         delBtn.classList.add('hidden');
       } else {
         delBtn.classList.remove('hidden');
@@ -572,16 +539,16 @@
       const name = prompt('Enter new watchlist name (e.g., Breakout Watch):');
       if (!name || !name.trim()) return;
       const clean = name.trim();
-      if (!Array.isArray(watchlists[clean])) watchlists[clean] = [];
+      if (!watchlists[clean]) watchlists[clean] = [];
       activeWatchlist = clean;
       saveWatchlists();
     }
 
     function deleteCurrentWatchlist() {
-      if (activeWatchlist === 'Default Universe') return;
+      if (!Array.isArray(watchlists[activeWatchlist])) return;
       if (confirm('Delete watchlist "' + activeWatchlist + '"?')) {
         delete watchlists[activeWatchlist];
-        activeWatchlist = 'Default Universe';
+        activeWatchlist = Object.keys(watchlists)[0] || 'Default Universe';
         saveWatchlists();
       }
     }
@@ -643,7 +610,7 @@
             body: JSON.stringify(payload)
           });
           if (!putRes.ok) {
-            const errJson = await putRes.json().catch(() => ({}));
+            const errJson = await putRes.json().catch(function() { return {}; });
             throw new Error('Save HTTP ' + putRes.status + ': ' + (errJson.message || 'Unknown'));
           }
         }
@@ -663,7 +630,7 @@
         if (!runRes.ok) throw new Error('Workflow Trigger HTTP ' + runRes.status);
 
         let attempts = 0;
-        const poller = setInterval(async () => {
+        const poller = setInterval(async function() {
           attempts++;
           statusEl.innerText = 'Scanning ' + symbol + ' on GitHub... (' + (attempts * 5) + 's)';
           try {
@@ -675,7 +642,7 @@
             });
             if (fresh.ok) {
               const newData = await fresh.json();
-              const found = (newData.stocks || []).some(s => s.symbol === symbol);
+              const found = (newData.stocks || []).some(function(s) { return s.symbol === symbol; });
               if (found || attempts >= 16) {
                 clearInterval(poller);
                 marketData = newData;
@@ -694,18 +661,15 @@
 
     async function toggleStockInWatchlist(symbol, targetList) {
       let listName = targetList || activeWatchlist;
-      if (listName === 'Default Universe') {
-        const customLists = Object.keys(watchlists).filter(k => k !== 'Default Universe');
+      if (!Array.isArray(watchlists[listName])) {
+        const customLists = Object.keys(watchlists).filter(function(k) { return Array.isArray(watchlists[k]); });
         if (!customLists.length) {
           alert('Create a custom watchlist first using "+ New Watchlist"!');
           return;
         }
         listName = customLists[0];
       }
-      if (!Array.isArray(watchlists[listName])) {
-        watchlists[listName] = [];
-      }
-      const list = watchlists[listName];
+      const list = watchlists[listName] || [];
       const idx = list.indexOf(symbol);
       const isAdding = idx === -1;
 
@@ -717,15 +681,14 @@
       watchlists[listName] = list;
       saveWatchlists();
 
-      const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
-      const alreadyScanned = allStocks.some(s => s.symbol === symbol);
+      const alreadyScanned = (marketData.stocks || []).some(function(s) { return s.symbol === symbol; });
       if (isAdding && !alreadyScanned) {
         await syncCustomTickerAndRefresh(symbol);
       }
     }
 
     function handleSearchBox() {
-      const q = (document.getElementById('searchInput').value || '').trim().toUpperCase();
+      const q = document.getElementById('searchInput').value.trim().toUpperCase();
       const dropdown = document.getElementById('searchDropdown');
       renderStocks();
 
@@ -735,30 +698,29 @@
       }
 
       const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
-      const matches = allStocks.filter(s => s.symbol && s.symbol.includes(q)).slice(0, 8);
-      const exactInScanned = allStocks.some(s => s.symbol === q);
-      const targetList = activeWatchlist === 'Default Universe'
-        ? (Object.keys(watchlists).find(k => k !== 'Default Universe') || null)
+      const matches = allStocks.filter(function(s) { return s.symbol.includes(q); }).slice(0, 8);
+      const exactInScanned = allStocks.some(function(s) { return s.symbol === q; });
+      const targetList = !Array.isArray(watchlists[activeWatchlist])
+        ? (Object.keys(watchlists).find(function(k) { return Array.isArray(watchlists[k]); }) || null)
         : activeWatchlist;
-      const safeTarget = targetList ? targetList.split("'").join("\'") : '';
 
-      let html = matches.map(s => {
-        const inList = targetList && Array.isArray(watchlists[targetList]) && watchlists[targetList].includes(s.symbol);
+      let html = matches.map(function(s) {
+        const inList = targetList && (watchlists[targetList] || []).includes(s.symbol);
         return '<div class="drop-item">' +
-          '<div onclick="loadChart('' + s.symbol + ''); document.getElementById('searchDropdown').classList.add('hidden');" style="cursor:pointer;">' +
-          '<span class="font-bold">' + s.symbol + '</span> <span style="color:var(--muted);margin-left:6px;">₹' + s.close + '</span>' +
+          '<div onclick="loadChart('' + escAttr(s.symbol) + ''); document.getElementById('searchDropdown').classList.add('hidden');" style="cursor:pointer;">' +
+          '<span class="font-bold">' + escHtml(s.symbol) + '</span> <span style="color:var(--muted);margin-left:6px;">₹' + s.close + '</span>' +
           '</div>' +
-          (targetList ? '<button onclick="toggleStockInWatchlist('' + s.symbol + '', '' + safeTarget + ''); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-danger' : 'btn-primary') + '">' + (inList ? 'Remove' : '+ ' + targetList) + '</button>' : '') +
+          (targetList ? '<button onclick="toggleStockInWatchlist('' + escAttr(s.symbol) + '', '' + escAttr(targetList) + ''); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-danger' : 'btn-primary') + '">' + (inList ? 'Remove' : '+ ' + escHtml(targetList)) + '</button>' : '') +
           '</div>';
       }).join('');
 
       if (!exactInScanned && isValidTicker(q)) {
-        const inList = targetList && Array.isArray(watchlists[targetList]) && watchlists[targetList].includes(q);
+        const inList = targetList && (watchlists[targetList] || []).includes(q);
         html += '<div class="drop-item" style="background:#f0f9ff;">' +
-          '<div onclick="loadChart('' + q + ''); document.getElementById('searchDropdown').classList.add('hidden');" style="cursor:pointer;">' +
-          '<span class="font-bold text-blue">' + q + '</span> <span style="color:var(--muted);">(Add & Scan NSE)</span>' +
+          '<div onclick="loadChart('' + escAttr(q) + ''); document.getElementById('searchDropdown').classList.add('hidden');" style="cursor:pointer;">' +
+          '<span class="font-bold text-blue">' + escHtml(q) + '</span> <span style="color:var(--muted);">(Add & Scan NSE)</span>' +
           '</div>' +
-          (targetList ? '<button onclick="toggleStockInWatchlist('' + q + '', '' + safeTarget + ''); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-danger' : 'btn-primary') + '">' + (inList ? 'Remove' : '+ ' + targetList) + '</button>' : '') +
+          (targetList ? '<button onclick="toggleStockInWatchlist('' + escAttr(q) + '', '' + escAttr(targetList) + ''); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-danger' : 'btn-primary') + '">' + (inList ? 'Remove' : '+ ' + escHtml(targetList)) + '</button>' : '') +
           '</div>';
       }
 
@@ -772,7 +734,7 @@
 
     function filterSetup(setup) {
       currentSetup = setup;
-      document.querySelectorAll('.setup-btn').forEach(btn => {
+      document.querySelectorAll('.setup-btn').forEach(function(btn) {
         btn.classList.remove('btn-primary');
         if (btn.innerText === setup || (setup === 'ALL' && btn.innerText === 'All Stocks')) {
           btn.classList.add('btn-primary');
@@ -795,29 +757,34 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
+      if (!watchlists || typeof watchlists !== 'object') {
+        watchlists = { 'Default Universe': null };
+      }
       if (!(activeWatchlist in watchlists)) {
-        activeWatchlist = 'Default Universe';
+        activeWatchlist = Object.keys(watchlists)[0];
       }
 
       const allowedSymbols = watchlists[activeWatchlist];
       const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
-      const scannedMap = new Map(allStocks.map(s => [s.symbol, s]));
+      const scannedMap = new Map(allStocks.map(function(s) { return [s.symbol, s]; }));
 
       let sourceList = [];
       if (!Array.isArray(allowedSymbols)) {
         sourceList = allStocks;
       } else {
-        sourceList = allowedSymbols.map(sym => scannedMap.get(sym) || {
-          symbol: sym,
-          close: null,
-          change_pct: null,
-          rel_vol: null,
-          rs_vs_nifty: null,
-          setups: ['Custom NSE Ticker']
+        sourceList = allowedSymbols.map(function(sym) {
+          return scannedMap.get(sym) || {
+            symbol: sym,
+            close: null,
+            change_pct: null,
+            rel_vol: null,
+            rs_vs_nifty: null,
+            setups: ['Custom NSE Ticker']
+          };
         });
       }
 
-      const filtered = sourceList.filter(s => {
+      const filtered = sourceList.filter(function(s) {
         if (!s || !s.symbol) return false;
         const setupsArr = Array.isArray(s.setups) ? s.setups : [];
         const matchText = s.symbol.includes(q);
@@ -830,28 +797,29 @@
         return;
       }
 
-      const targetList = activeWatchlist === 'Default Universe'
-        ? (Object.keys(watchlists).find(k => k !== 'Default Universe') || null)
+      const targetList = !Array.isArray(watchlists[activeWatchlist])
+        ? (Object.keys(watchlists).find(function(k) { return Array.isArray(watchlists[k]); }) || null)
         : activeWatchlist;
-      const safeTarget = targetList ? targetList.split("'").join("\'") : '';
 
-      filtered.forEach(s => {
+      filtered.forEach(function(s) {
         const hasData = s.close !== null && s.close !== undefined;
         const chgColor = !hasData ? '' : (s.change_pct >= 0 ? 'text-green' : 'text-red');
         const setupsArr = Array.isArray(s.setups) ? s.setups : [];
-        const badges = setupsArr.map(tag => '<span class="badge ' + getSetupBadgeClass(tag) + '">' + tag + '</span>').join('');
+        const badges = setupsArr.map(function(tag) {
+          return '<span class="badge ' + getSetupBadgeClass(tag) + '">' + escHtml(tag) + '</span>';
+        }).join('');
         const inTarget = targetList && Array.isArray(watchlists[targetList]) && watchlists[targetList].includes(s.symbol);
-        const tvUrl = 'https://www.tradingview.com/chart/?symbol=NSE:' + s.symbol;
+        const tvUrl = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(s.symbol);
 
-        tbody.innerHTML += '<tr onclick="loadChart('' + s.symbol + '')">' +
-          '<td><a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="sym-pill">' + s.symbol + ' ↗</a></td>' +
+        tbody.innerHTML += '<tr onclick="loadChart('' + escAttr(s.symbol) + '')">' +
+          '<td><a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="sym-pill">' + escHtml(s.symbol) + ' ↗</a></td>' +
           '<td>' + (hasData ? '₹' + s.close : '<span style="color:var(--muted);font-size:11px;">Pending Scan</span>') + '</td>' +
           '<td class="' + chgColor + ' font-bold">' + (hasData ? (s.change_pct > 0 ? '+' : '') + s.change_pct + '%' : '-') + '</td>' +
           '<td>' + (hasData ? s.rel_vol + 'x' : '-') + '</td>' +
           '<td class="' + (hasData && s.rs_vs_nifty >= 0 ? 'text-green' : '') + '">' + (hasData ? (s.rs_vs_nifty > 0 ? '+' : '') + s.rs_vs_nifty + '%' : '-') + '</td>' +
           '<td>' + (badges || '<span style="color:var(--muted);">-</span>') + '</td>' +
           '<td style="text-align:right;" onclick="event.stopPropagation()">' +
-            (targetList ? '<button onclick="toggleStockInWatchlist('' + s.symbol + '', '' + safeTarget + '')" class="btn btn-sm ' + (inTarget ? 'btn-danger' : 'btn-primary') + '">' + (inTarget ? '− Remove' : '+ Add') + '</button>' : '') +
+            (targetList ? '<button onclick="toggleStockInWatchlist('' + escAttr(s.symbol) + '', '' + escAttr(targetList) + '')" class="btn btn-sm ' + (inTarget ? 'btn-danger' : 'btn-primary') + '">' + (inTarget ? '− Remove' : '+ Add') + '</button>' : '') +
           '</td>' +
           '</tr>';
       });
@@ -859,7 +827,7 @@
 
     function loadChart(symbol) {
       document.getElementById('chartTitle').innerText = 'Chart: ' + symbol;
-      document.getElementById('tvExternalLink').href = 'https://www.tradingview.com/chart/?symbol=NSE:' + symbol;
+      document.getElementById('tvExternalLink').href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(symbol);
       document.getElementById('tv_chart_container').innerHTML = '';
       if (typeof TradingView !== 'undefined') {
         new TradingView.widget({
@@ -878,7 +846,6 @@
       }
     }
 
-    // --- SECTOR RRG CHART & TABLE ---
     function toggleRRGSector(sectorName) {
       if (hiddenSectors.has(sectorName)) {
         hiddenSectors.delete(sectorName);
@@ -890,9 +857,9 @@
 
     function setRRGPreset(mode) {
       const core = ['Auto', 'Bank', 'IT', 'Pharma', 'Metal', 'FMCG', 'Energy', 'Realty'];
-      const all = (marketData.sector_rrg || []).map(s => s.sector);
+      const all = (marketData.sector_rrg || []).map(function(s) { return s.sector; });
       if (mode === 'CORE') {
-        hiddenSectors = new Set(all.filter(s => !core.includes(s)));
+        hiddenSectors = new Set(all.filter(function(s) { return !core.includes(s); }));
       } else {
         hiddenSectors.clear();
       }
@@ -909,12 +876,11 @@
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
-      const allSectors = Array.isArray(marketData.sector_rrg) ? marketData.sector_rrg : [];
-      const sectors = allSectors.filter(s => !hiddenSectors.has(s.sector));
+      const sectors = (marketData.sector_rrg || []).filter(function(s) { return !hiddenSectors.has(s.sector); });
       let maxDev = 5;
-      sectors.forEach(s => {
+      sectors.forEach(function(s) {
         const pts = s.tail && s.tail.length ? s.tail : [{ x: s.rs_ratio, y: s.rs_momentum }];
-        pts.forEach(p => {
+        pts.forEach(function(p) {
           maxDev = Math.max(maxDev, Math.abs(p.x - 100) + 1.5, Math.abs(p.y - 100) + 1.5);
         });
       });
@@ -922,8 +888,8 @@
       const minVal = 100 - maxDev;
       const maxVal = 100 + maxDev;
 
-      const toX = val => pad.left + ((val - minVal) / (maxVal - minVal)) * plotW;
-      const toY = val => pad.top + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
+      const toX = function(val) { return pad.left + ((val - minVal) / (maxVal - minVal)) * plotW; };
+      const toY = function(val) { return pad.top + plotH - ((val - minVal) / (maxVal - minVal)) * plotH; };
       const cx = toX(100);
       const cy = toY(100);
 
@@ -1000,12 +966,12 @@
         Lagging: '#f87171'
       };
 
-      sectors.forEach(sec => {
+      sectors.forEach(function(sec) {
         const col = colorMap[sec.quadrant] || '#ffffff';
-        const pts = (sec.tail && sec.tail.length ? sec.tail : [{ x: sec.rs_ratio, y: sec.rs_momentum }]).map(p => ({
-          px: toX(p.x),
-          py: toY(p.y)
-        }));
+        const rawPts = (sec.tail && sec.tail.length) ? sec.tail : [{ x: sec.rs_ratio, y: sec.rs_momentum }];
+        const pts = rawPts.map(function(p) {
+          return { px: toX(p.x), py: toY(p.y) };
+        });
 
         if (pts.length > 1) {
           ctx.save();
@@ -1026,7 +992,7 @@
           ctx.stroke();
           ctx.restore();
 
-          pts.slice(0, -1).forEach((pt, i) => {
+          pts.slice(0, -1).forEach(function(pt, i) {
             ctx.fillStyle = col;
             ctx.globalAlpha = 0.35 + (i / pts.length) * 0.5;
             ctx.beginPath();
@@ -1061,12 +1027,12 @@
       const filterBar = document.getElementById('rrgFilterBar');
       const allSectors = Array.isArray(marketData.sector_rrg) ? marketData.sector_rrg : [];
       if (filterBar) {
-        let pills = '<button onclick="setRRGPreset('CORE')" class="btn btn-sm">Core 8 Sectors</button>' +
+        let pills =
+          '<button onclick="setRRGPreset('CORE')" class="btn btn-sm">Core 8 Sectors</button>' +
           '<button onclick="setRRGPreset('ALL')" class="btn btn-sm">Show All (' + allSectors.length + ')</button>';
-        allSectors.forEach(s => {
+        allSectors.forEach(function(s) {
           const active = !hiddenSectors.has(s.sector);
-          const safeSec = String(s.sector || '').split("'").join("\'");
-          pills += '<button onclick="toggleRRGSector('' + safeSec + '')" class="btn btn-sm ' + (active ? 'btn-dark' : '') + '" style="opacity:' + (active ? '1' : '0.45') + ';">' + s.sector + '</button>';
+          pills += '<button onclick="toggleRRGSector('' + escAttr(s.sector) + '')" class="btn btn-sm ' + (active ? 'btn-dark' : '') + '" style="opacity:' + (active ? '1' : '0.45') + ';">' + escHtml(s.sector) + '</button>';
         });
         filterBar.innerHTML = pills;
       }
@@ -1074,28 +1040,24 @@
       drawRRGChart();
 
       const tbody = document.getElementById('rrgTableBody');
-      if (tbody) {
-        tbody.innerHTML = '';
-        if (!allSectors.length) {
-          tbody.innerHTML = '<tr><td colspan="4" style="padding:20px;text-align:center;color:var(--muted);">No sector RRG data available yet.</td></tr>';
-          return;
-        }
-        allSectors.forEach(sec => {
-          const qClass = sec.quadrant === 'Leading' ? 'text-green'
-            : sec.quadrant === 'Improving' ? 'text-blue'
-            : sec.quadrant === 'Weakening' ? 'text-amber'
-            : 'text-red';
-          tbody.innerHTML += '<tr>' +
-            '<td class="font-bold">' + sec.sector + '</td>' +
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (!allSectors.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:20px;text-align:center;color:var(--muted);">No sector RRG data available yet.</td></tr>';
+        return;
+      }
+      allSectors.forEach(function(sec) {
+        const qClass = sec.quadrant === 'Leading' ? 'text-green' : (sec.quadrant === 'Improving' ? 'text-blue' : (sec.quadrant === 'Weakening' ? 'text-amber' : 'text-red'));
+        tbody.innerHTML +=
+          '<tr>' +
+            '<td class="font-bold">' + escHtml(sec.sector) + '</td>' +
             '<td>' + sec.rs_ratio + '</td>' +
             '<td>' + sec.rs_momentum + '</td>' +
-            '<td class="font-bold ' + qClass + '">' + sec.quadrant + '</td>' +
-            '</tr>';
-        });
-      }
+            '<td class="font-bold ' + qClass + '">' + escHtml(sec.quadrant) + '</td>' +
+          '</tr>';
+      });
     }
 
-    // --- IPO TRACKER ---
     function renderIPOs() {
       const tbody = document.getElementById('ipoTableBody');
       if (!tbody) return;
@@ -1105,26 +1067,25 @@
         tbody.innerHTML = '<tr><td colspan="7" style="padding:20px;text-align:center;color:var(--muted);">No live IPOs returned on the latest scan.</td></tr>';
         return;
       }
-      ipos.forEach(ipo => {
+      ipos.forEach(function(ipo) {
         tbody.innerHTML += '<tr>' +
-          '<td class="font-bold">' + (ipo.company || '-') + '</td>' +
-          '<td><span class="badge b-blue">' + (ipo.symbol || '-') + '</span></td>' +
-          '<td><span class="badge b-green">' + (ipo.status || '-') + '</span></td>' +
-          '<td>' + (ipo.open_date || '-') + '</td>' +
-          '<td>' + (ipo.close_date || '-') + '</td>' +
-          '<td>' + (ipo.price_band || '-') + '</td>' +
-          '<td class="font-bold">' + (ipo.subscription_times || '-') + '</td>' +
+          '<td class="font-bold">' + escHtml(ipo.company || '-') + '</td>' +
+          '<td><span class="badge b-blue">' + escHtml(ipo.symbol || '-') + '</span></td>' +
+          '<td><span class="badge b-green">' + escHtml(ipo.status || '-') + '</span></td>' +
+          '<td>' + escHtml(ipo.open_date || '-') + '</td>' +
+          '<td>' + escHtml(ipo.close_date || '-') + '</td>' +
+          '<td>' + escHtml(ipo.price_band || '-') + '</td>' +
+          '<td class="font-bold">' + escHtml(ipo.subscription_times || '-') + '</td>' +
           '</tr>';
       });
     }
 
-    // --- POSITIONS & GITHUB AUTO-SYNC ---
     async function loadPositionsFromGitHub() {
       const statusEl = document.getElementById('syncStatus');
       const token = localStorage.getItem('gh_pat');
       try {
         const headers = token ? { Authorization: 'Bearer ' + token } : {};
-        const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now(), { headers });
+        const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now(), { headers: headers });
         if (res.ok) {
           const data = await res.json();
           fileSha = data.sha;
@@ -1209,9 +1170,8 @@
         tbody.innerHTML = '<tr><td colspan="8" style="padding:20px;text-align:center;color:var(--muted);">No positions logged yet. Add a stock above to enable Telegram exit alerts.</td></tr>';
         return;
       }
-      const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
-      positions.forEach((p, idx) => {
-        const stock = allStocks.find(s => s.symbol === p.symbol);
+      positions.forEach(function(p, idx) {
+        const stock = (marketData.stocks || []).find(function(s) { return s.symbol === p.symbol; });
         const cmp = stock ? stock.close : p.entry;
         const pnl = ((cmp - p.entry) * p.qty).toFixed(2);
         const pnlPct = (((cmp - p.entry) / p.entry) * 100).toFixed(2);
@@ -1230,19 +1190,18 @@
         }
 
         tbody.innerHTML += '<tr>' +
-          '<td class="font-bold">' + p.symbol + '</td>' +
+          '<td class="font-bold">' + escHtml(p.symbol) + '</td>' +
           '<td>₹' + p.entry + '</td>' +
           '<td>₹' + cmp + '</td>' +
           '<td>' + p.qty + '</td>' +
           '<td class="' + (pnl >= 0 ? 'text-green' : 'text-red') + ' font-bold">₹' + pnl + ' (' + pnlPct + '%)</td>' +
-          '<td>' + ruleLabel + '</td>' +
+          '<td>' + escHtml(ruleLabel) + '</td>' +
           '<td>' + (breached ? '<span class="badge b-red">EXIT TRIGGERED</span>' : '<span class="badge b-green">SAFE</span>') + '</td>' +
           '<td><button onclick="removePosition(' + idx + ')" class="btn btn-danger btn-sm">Remove</button></td>' +
           '</tr>';
       });
     }
 
-    // --- INIT ---
     async function init() {
       try {
         const token = localStorage.getItem('gh_pat');
