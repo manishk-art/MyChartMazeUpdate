@@ -1,0 +1,60 @@
+name: Daily NSE Screener & IPO Update
+
+on:
+  schedule:
+    - cron: '30 10 * * 1-5' # Runs at 4:00 PM IST Mon-Fri
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'Optional single NSE symbol for fast scan'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run NSE & IPO Scanner
+        env:
+          TARGET_TICKER: ${{ inputs.ticker }}
+        run: python update_data.py
+
+      - name: Run Exit Alert Watchdog
+        if: ${{ !inputs.ticker }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python check_exits.py
+
+      - name: Save updated data to repo
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add market_data.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update NSE market & IPO data"
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "No changes to market_data.json"
+          fi
