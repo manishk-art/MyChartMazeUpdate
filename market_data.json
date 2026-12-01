@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-12-01 17:43 UTC",
+  "last_updated": "2026-12-01 17:46 UTC",
   "market_breadth": {
-    "total_scanned": 104,
-    "above_20ema_pct": 80.8,
-    "above_50ema_pct": 74.0,
-    "above_200sma_pct": 67.3
+    "total_scanned": 100,
+    "above_20ema_pct": 82.0,
+    "above_50ema_pct": 75.0,
+    "above_200sma_pct": 68.0
   },
   "sector_rrg": [
     {
@@ -506,21 +506,6 @@
       "setups": []
     },
     {
-      "symbol": "AMBER",
-      "close": 6806.5,
-      "change_pct": -0.05,
-      "ema10": 6710.04,
-      "ema20": 6601.78,
-      "ema50": 6654.63,
-      "sma200": 7266.36,
-      "rel_vol": 0.29,
-      "dist_52w_pct": -24.15,
-      "rs_vs_nifty": -18.42,
-      "setups": [
-        "Tight Setup"
-      ]
-    },
-    {
       "symbol": "AMBUJACEM",
       "close": 386.6,
       "change_pct": -1.63,
@@ -533,21 +518,6 @@
       "rs_vs_nifty": -13.28,
       "setups": [
         "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "ANURAS",
-      "close": 1353.1,
-      "change_pct": -0.1,
-      "ema10": 1318.05,
-      "ema20": 1278.53,
-      "ema50": 1232.93,
-      "sma200": 1255.91,
-      "rel_vol": 0.5,
-      "dist_52w_pct": -4.25,
-      "rs_vs_nifty": 0.39,
-      "setups": [
-        "Near 52W High"
       ]
     },
     {
@@ -566,19 +536,6 @@
         "Tight Setup",
         "Near 52W High"
       ]
-    },
-    {
-      "symbol": "APTUS",
-      "close": 182.89,
-      "change_pct": -0.7,
-      "ema10": 186.33,
-      "ema20": 188.97,
-      "ema50": 204.11,
-      "sma200": 239.77,
-      "rel_vol": 0.32,
-      "dist_52w_pct": -40.13,
-      "rs_vs_nifty": -34.89,
-      "setups": []
     },
     {
       "symbol": "ASIANPAINT",
@@ -1078,19 +1035,6 @@
       "rel_vol": 0.74,
       "dist_52w_pct": -24.01,
       "rs_vs_nifty": 0.97,
-      "setups": []
-    },
-    {
-      "symbol": "HFCL",
-      "close": 178.11,
-      "change_pct": -1.46,
-      "ema10": 182.83,
-      "ema20": 195.61,
-      "ema50": 212.49,
-      "sma200": 171.8,
-      "rel_vol": 0.79,
-      "dist_52w_pct": -36.9,
-      "rs_vs_nifty": -36.21,
       "setups": []
     },
     {
