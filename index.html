@@ -757,70 +757,76 @@
     }
 
     function renderStocks() {
-      const q = document.getElementById('searchInput').value.trim().toUpperCase();
+      const q = (document.getElementById('searchInput').value || '').trim().toUpperCase();
       const tbody = document.getElementById('stockTableBody');
+      if (!tbody) return;
       tbody.innerHTML = '';
 
+      if (!watchlists || typeof watchlists !== 'object') {
+        watchlists = { 'Default Universe': null };
+      }
+      if (!(activeWatchlist in watchlists)) {
+        activeWatchlist = Object.keys(watchlists);
+      }
+
       const allowedSymbols = watchlists[activeWatchlist];
-      const scannedMap = new Map((marketData.stocks || []).map(function(s) { return [s.symbol, s]; }));
+      const allStocks = Array.isArray(marketData.stocks) ? marketData.stocks : [];
+      const scannedMap = new Map(allStocks.map(s => [s.symbol, s]));
 
       let sourceList = [];
-      if (allowedSymbols === null) {
-        sourceList = marketData.stocks || [];
+      if (!Array.isArray(allowedSymbols)) {
+        sourceList = allStocks;
       } else {
-        sourceList = allowedSymbols.map(function(sym) {
-          return scannedMap.get(sym) || {
-            symbol: sym,
-            close: null,
-            change_pct: null,
-            rel_vol: null,
-            rs_vs_nifty: null,
-            setups: ['Pending Scan']
-          };
+        sourceList = allowedSymbols.map(sym => scannedMap.get(sym) || {
+          symbol: sym,
+          close: null,
+          change_pct: null,
+          rel_vol: null,
+          rs_vs_nifty: null,
+          setups: ['Custom NSE Ticker']
         });
       }
 
-      const filtered = sourceList.filter(function(s) {
+      const filtered = sourceList.filter(s => {
+        if (!s || !s.symbol) return false;
+        const setupsArr = Array.isArray(s.setups) ? s.setups : [];
         const matchText = s.symbol.includes(q);
-        const matchSetup = currentSetup === 'ALL' || (s.setups && s.setups.includes(currentSetup));
+        const matchSetup = currentSetup === 'ALL' || setupsArr.includes(currentSetup);
         return matchText && matchSetup;
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:24px;">No stocks match your current watchlist or filter. Use the search box above to add any NSE ticker!</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--muted);">No stocks match this filter or watchlist. Search above to add any NSE stock!</td></tr>';
         return;
       }
 
       const targetList = activeWatchlist === 'Default Universe'
-        ? (Object.keys(watchlists).find(function(k) { return k !== 'Default Universe'; }) || null)
+        ? (Object.keys(watchlists).find(k => k !== 'Default Universe') || null)
         : activeWatchlist;
+      const safeTarget = targetList ? targetList.split("'").join("\\'") : '';
 
-      filtered.forEach(function(s) {
-        const safeSym = escHtml(s.symbol);
-        const attrSym = escAttr(s.symbol);
-        const hasData = s.close !== null;
-        const chgClass = !hasData ? 'text-muted' : (s.change_pct >= 0 ? 'text-green' : 'text-red');
-        const badges = (s.setups || []).map(function(tag) {
-          return '<span class="' + getSetupBadgeClass(tag) + '">' + escHtml(tag) + '</span>';
-        }).join('');
-        const inTarget = targetList && (watchlists[targetList] || []).includes(s.symbol);
-        const tvUrl = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(s.symbol);
-        const wlBtn = targetList
-          ? '<button onclick="toggleStockInWatchlist(\'' + attrSym + '\', \'' + escAttr(targetList) + '\')" class="btn btn-sm ' + (inTarget ? 'btn-rose' : 'btn-sky') + '">' + (inTarget ? '− Remove' : '+ Add') + '</button>'
-          : '';
+      filtered.forEach(s => {
+        const hasData = s.close !== null && s.close !== undefined;
+        const chgColor = !hasData ? '' : (s.change_pct >= 0 ? 'text-green' : 'text-red');
+        const setupsArr = Array.isArray(s.setups) ? s.setups : [];
+        const badges = setupsArr.map(tag => '<span class="badge ' + getSetupBadgeClass(tag) + '">' + tag + '</span>').join('');
+        const inTarget = targetList && Array.isArray(watchlists[targetList]) && watchlists[targetList].includes(s.symbol);
+        const tvUrl = 'https://tradingview.com:' + s.symbol;
 
-        tbody.innerHTML +=
-          '<tr onclick="loadChart(\'' + attrSym + '\')" style="cursor:pointer;">' +
-            '<td><a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="tv-pill">' + safeSym + ' ↗</a></td>' +
-            '<td class="font-bold">' + (hasData ? '₹' + s.close : '<span class="text-muted">-</span>') + '</td>' +
-            '<td class="' + chgClass + '">' + (hasData ? (s.change_pct > 0 ? '+' : '') + s.change_pct + '%' : '-') + '</td>' +
-            '<td>' + (hasData ? s.rel_vol + 'x' : '-') + '</td>' +
-            '<td class="' + (hasData && s.rs_vs_nifty >= 0 ? 'text-green' : 'text-muted') + '">' + (hasData ? (s.rs_vs_nifty > 0 ? '+' : '') + s.rs_vs_nifty + '%' : '-') + '</td>' +
-            '<td>' + (badges || '<span class="text-muted">-</span>') + '</td>' +
-            '<td style="text-align:right;" onclick="event.stopPropagation()">' + wlBtn + '</td>' +
+        tbody.innerHTML += '<tr onclick="loadChart(\'' + s.symbol + '\')">' +
+          '<td><a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="sym-pill">' + s.symbol + ' ↗</a></td>' +
+          '<td>' + (hasData ? '₹' + s.close : '<span style="color:var(--muted);font-size:11px;">Pending Scan</span>') + '</td>' +
+          '<td class="' + chgColor + ' font-bold">' + (hasData ? (s.change_pct > 0 ? '+' : '') + s.change_pct + '%' : '-') + '</td>' +
+          '<td>' + (hasData ? s.rel_vol + 'x' : '-') + '</td>' +
+          '<td class="' + (hasData && s.rs_vs_nifty >= 0 ? 'text-green' : '') + '">' + (hasData ? (s.rs_vs_nifty > 0 ? '+' : '') + s.rs_vs_nifty + '%' : '-') + '</td>' +
+          '<td>' + (badges || '<span style="color:var(--muted);">-</span>') + '</td>' +
+          '<td style="text-align:right;" onclick="event.stopPropagation()">' +
+            (targetList ? '<button onclick="toggleStockInWatchlist(\'' + s.symbol + '\', \'' + safeTarget + '\')" class="btn btn-sm ' + (inTarget ? 'btn-danger' : 'btn-primary') + '">' + (inTarget ? '− Remove' : '+ Add') + '</button>' : '') +
+          '</td>' +
           '</tr>';
       });
     }
+
 
     function loadChart(symbol) {
       document.getElementById('chartTitle').innerText = 'Chart: ' + symbol;
