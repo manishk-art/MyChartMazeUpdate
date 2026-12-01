@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My ChartsMaze - NSE Analytics & Position Desk</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px; }
+
+    /* Login Gate */
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; width: 100%; max-width: 380px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Header & Breadth */
+    .header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 0; margin-bottom: 20px;
+    }
+    .header-inner {
+      max-width: 1380px; margin: 0 auto; padding: 0 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-title { font-size: 22px; font-weight: 800; color: var(--emerald); letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .breadth-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stat-pill {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 105px;
+    }
+    .stat-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    /* Navigation Tabs */
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-alt); }
+    .tab-btn.active { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      margin-bottom: 18px;
+    }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .flex-wrap-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-emerald:hover { background: #047857; }
+    .btn-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-rose { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); }
+    .btn-sky { background: var(--sky-bg); color: var(--sky); border-color: var(--sky-border); }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+    .input, .select {
+      background: var(--surface); border: 1px solid #cbd5e1; color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--emerald); }
+
+    /* Search Dropdown */
+    .search-wrap { position: relative; }
+    .search-dropdown {
+      position: absolute; top: 40px; right: 0; width: 310px; max-height: 280px;
+      overflow-y: auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12); z-index: 50;
+    }
+    .search-item {
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--surface-alt); font-size: 12px;
+    }
+    .search-item:hover { background: var(--surface-alt); }
+
+    /* Screener Layout */
+    .screener-grid { display: grid; grid-template-columns: 1.85fr 1.15fr; gap: 20px; }
+    @media (max-width: 1024px) { .screener-grid { grid-template-columns: 1fr; } }
+
+    .table-scroll {
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: auto; max-height: 580px; background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    thead th {
+      background: var(--surface-alt); color: var(--muted); font-size: 11px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 11px 12px; position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--surface-alt); vertical-align: middle; }
+    tbody tr:hover { background: #f8fafc; }
+
+    /* Stock Pill Link & Setup Badges */
+    .tv-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--sky-bg); color: var(--sky); border: 1px solid var(--sky-border);
+      padding: 4px 9px; border-radius: 7px; font-weight: 700; font-size: 12px;
+      text-decoration: none; transition: all 0.15s ease;
+    }
+    .tv-pill:hover { background: #e0f2fe; border-color: #7dd3fc; }
+
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; margin: 2px 4px 2px 0; border: 1px solid transparent;
+    }
+    .badge-stage2 { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-tight { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border); }
+    .badge-vol { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .badge-52w { background: var(--sky-bg); color: var(--sky); border-color: var(--sky-border); }
+    .badge-custom { background: var(--surface-alt); color: var(--muted); border-color: var(--border); }
+
+    .text-green { color: var(--emerald); font-weight: 700; }
+    .text-red { color: var(--rose); font-weight: 700; }
+    .text-blue { color: var(--sky); font-weight: 700; }
+    .text-amber { color: var(--amber); font-weight: 700; }
+    .text-muted { color: var(--muted); }
+    .font-bold { font-weight: 700; }
+
+    /* Chart Panel */
+    .chart-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column;
+    }
+    .tv-frame { width: 100%; height: 470px; border-radius: 8px; overflow: hidden; background: #0f172a; }
+
+    /* RRG Canvas */
+    .canvas-wrap {
+      width: 100%; overflow-x: auto; display: flex; justify-content: center;
+      background: #0f172a; border-radius: 12px; padding: 12px; margin-bottom: 18px;
+    }
+    canvas { max-width: 100%; height: auto; }
+
+    /* Positions Form */
+    .pos-form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OPTIONAL LOGIN GATE (Set AUTH_HASH in script to enable) -->
+  <div id="loginGate" class="login-overlay hidden">
+    <div class="login-card">
+      <div class="brand-title" style="margin-bottom:4px;">My ChartsMaze</div>
+      <div class="brand-sub" style="margin-bottom:20px;">Private NSE Analytics &amp; Position Desk</div>
+      <form onsubmit="handleLogin(event)">
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Username</label>
+          <input id="loginUser" required type="text" class="input" style="width:100%;" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Password</label>
+          <input id="loginPass" required type="password" class="input" style="width:100%;" />
+        </div>
+        <p id="loginError" class="text-red hidden" style="font-size:12px;margin-bottom:10px;">Invalid username or password.</p>
+        <button type="submit" class="btn btn-emerald" style="width:100%;padding:10px;">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HEADER & MARKET BREADTH -->
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">My ChartsMaze</div>
+        <div id="lastUpdated" class="brand-sub">Loading market data...</div>
+      </div>
+      <div class="breadth-grid">
+        <div class="stat-pill">
+          <div class="stat-label">Stocks Scanned</div>
+          <div id="bTotal" class="stat-val">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">&gt; 20 EMA</div>
+          <div id="b20" class="stat-val">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">&gt; 50 EMA</div>
+          <div id="b50" class="stat-val">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">&gt; 200 SMA</div>
+          <div id="b200" class="stat-val">-</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+      <button id="tab-screener" onclick="switchTab('screener')" class="tab-btn active">Stock Screener &amp; Watchlists</button>
+      <button id="tab-rrg" onclick="switchTab('rrg')" class="tab-btn">Sector RRG &amp; Breadth</button>
+      <button id="tab-ipos" onclick="switchTab('ipos')" class="tab-btn">IPO Tracker</button>
+      <button id="tab-positions" onclick="switchTab('positions')" class="tab-btn">My Positions &amp; Exit Alerts</button>
+    </nav>
+
+    <!-- SECTION 1: STOCK SCREENER & WATCHLISTS -->
+    <section id="sec-screener">
+      <!-- Watchlist Selector Bar -->
+      <div class="card flex-between">
+        <div id="watchlistTabs" class="flex-wrap-gap"></div>
+        <div class="flex-wrap-gap">
+          <button onclick="createWatchlist()" class="btn btn-sky">+ New Watchlist</button>
+          <button id="deleteWlBtn" onclick="deleteCurrentWatchlist()" class="btn btn-rose hidden">Delete List</button>
+        </div>
+      </div>
+
+      <!-- Setup Filters + Search & Add -->
+      <div class="card flex-between">
+        <div class="flex-wrap-gap">
+          <button onclick="filterSetup('ALL')" class="setup-btn btn btn-emerald">All Stocks</button>
+          <button onclick="filterSetup('Stage 2 Uptrend')" class="setup-btn btn">Stage 2 Uptrend</button>
+          <button onclick="filterSetup('Tight Setup')" class="setup-btn btn">Tight Setup</button>
+          <button onclick="filterSetup('Volume Breakout')" class="setup-btn btn">Volume Breakout</button>
+          <button onclick="filterSetup('Near 52W High')" class="setup-btn btn">Near 52W High</button>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" onkeyup="handleSearchBox()" type="text" placeholder="Search or add NSE stock..." class="input" style="width:250px;" />
+          <div id="searchDropdown" class="search-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="screener-grid">
+        <!-- Screener Data Table -->
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol (TV Chart)</th>
+                <th>Close (₹)</th>
+                <th>Chg %</th>
+                <th>Rel Vol</th>
+                <th>RS vs Nifty</th>
+                <th>Setups</th>
+                <th style="text-align:right;">Watchlist</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Embedded TradingView Chart -->
+        <div class="chart-box">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <span id="chartTitle" class="font-bold" style="color:var(--emerald);font-size:14px;">Chart: RELIANCE</span>
+            <a id="tvExternalLink" href="https://www.tradingview.com/chart/?symbol=NSE:RELIANCE" target="_blank" rel="noopener noreferrer" class="tv-pill">Open Full Chart ↗</a>
+          </div>
+          <div id="tv_chart_container" class="tv-frame"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SECTOR RRG & BREADTH -->
+    <section id="sec-rrg" class="hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Relative Rotation Graph (RRG)</h2>
+            <p class="brand-sub">Weekly Double-Smoothed Sector Trend (RS-Ratio) &amp; Momentum vs Nifty 50 (100/100 center)</p>
+          </div>
+          <div class="flex-wrap-gap" style="font-size:12px;font-weight:700;">
+            <span class="text-blue">● Improving</span>
+            <span class="text-green">● Leading</span>
+            <span class="text-amber">● Weakening</span>
+            <span class="text-red">● Lagging</span>
+          </div>
+        </div>
+
+        <!-- Sector Filter Pills -->
+        <div id="rrgFilterBar" class="flex-wrap-gap" style="margin-bottom:14px;"></div>
+
+        <!-- 4-Quadrant Canvas -->
+        <div class="canvas-wrap">
+          <canvas id="rrgCanvas" width="860" height="500"></canvas>
+        </div>
+
+        <!-- RRG Breakdown Table -->
+        <div class="table-scroll" style="max-height:420px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector Index</th>
+                <th>RS-Ratio (Trend)</th>
+                <th>RS-Momentum</th>
+                <th>RRG Quadrant</th>
+              </tr>
+            </thead>
+            <tbody id="rrgTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: IPO TRACKER -->
+    <section id="sec-ipos" class="hidden">
+      <div class="card">
+        <div style="margin-bottom:14px;">
+          <h2 style="font-size:17px;font-weight:800;">Live &amp; Upcoming Indian IPOs</h2>
+          <p class="brand-sub">Mainboard &amp; SME public issues updated automatically with each scan</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Symbol</th>
+                <th>Status</th>
+                <th>Open Date</th>
+                <th>Close Date</th>
+                <th>Price Band (₹)</th>
+                <th>GMP / Sub</th>
+              </tr>
+            </thead>
+            <tbody id="ipoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MY POSITIONS & EXIT ALERTS -->
+    <section id="sec-positions" class="hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Log Position &amp; Auto-Sync Exit Alerts</h2>
+            <p class="brand-sub">Automatically syncs with GitHub <code>positions.json</code> for your Telegram Watchdog Bot</p>
+          </div>
+          <div class="flex-wrap-gap">
+            <span id="syncStatus" style="font-size:12px;">Checking GitHub sync...</span>
+            <button onclick="setGitHubToken()" class="btn btn-dark">🔑 Set GitHub Token</button>
+          </div>
+        </div>
+
+        <form onsubmit="addPosition(event)" class="pos-form">
+          <input id="posSymbol" required placeholder="Symbol (e.g. TRENT)" class="input" style="text-transform:uppercase;" />
+          <input id="posEntry" required type="number" step="0.05" placeholder="Entry Price (₹)" class="input" />
+          <input id="posQty" required type="number" placeholder="Quantity" class="input" />
+          <select id="posRule" class="select">
+            <option value="EMA_10">Break 10-Day EMA</option>
+            <option value="EMA_20" selected>Break 20-Day EMA</option>
+            <option value="EMA_50">Break 50-Day EMA</option>
+            <option value="SMA_200">Break 200-Day SMA</option>
+            <option value="HARD_SL">Hard Stop-Loss Price (₹)</option>
+          </select>
+          <input id="posCustomVal" type="number" step="0.05" placeholder="Hard SL ₹ (optional)" class="input" />
+          <button type="submit" class="btn btn-emerald">+ Add &amp; Sync</button>
+        </form>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Entry (₹)</th>
+                <th>CMP (₹)</th>
+                <th>Qty</th>
+                <th>P&amp;L</th>
+                <th>Exit Rule</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="posTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <script>
+    const GH_OWNER = 'manishk-art';
+    const GH_REPO = 'MyChartMaze';
+    const GH_PATH = 'positions.json';
+    const AUTH_HASH = ''; // Paste 64-char SHA-256 hash here to enable login screen
+
+    let marketData = { stocks: [], sector_rrg: [], ipos: [], market_breadth: {} };
+    let currentSetup = 'ALL';
+    let watchlists = JSON.parse(localStorage.getItem('cm_watchlists') || '{"Default Universe": null, "Swing Focus": ["TRENT", "HAL", "BEL"]}');
+    let activeWatchlist = 'Default Universe';
+    let hiddenSectors = new Set();
+    let positions = [];
+    let fileSha = null;
+
+    // 1. Optional SHA-256 Authentication Gate
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const hash = await sha256(u + ':' + p);
+      if (hash === AUTH_HASH) {
+        sessionStorage.setItem('cm_auth', hash);
+        document.getElementById('loginGate').classList.add('hidden');
+        document.getElementById('loginError').classList.add('hidden');
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    if (AUTH_HASH && sessionStorage.getItem('cm_auth') !== AUTH_HASH) {
+      document.getElementById('loginGate').classList.remove('hidden');
+    }
+
+    // Security & String Helpers
+    function stripNewlines(str) {
+      return str.split('\n').join('').split('\r').join('').split(String.fromCharCode(10)).join('').split(String.fromCharCode(13)).join('');
+    }
+
+    function isValidTicker(sym) {
+      if (sym.length < 2 || sym.length > 20) return false;
+      for (let i = 0; i < sym.length; i++) {
+        const c = sym.charCodeAt(i);
+        const ok = (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c === 45 || c === 38;
+        if (!ok) return false;
+      }
+      return true;
+    }
+
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escAttr(str) {
+      return escHtml(String(str == null ? '' : str).split('\\').join('\\\\').split("'").join("\\'"));
+    }
+
+    // Close search dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      const wrap = document.querySelector('.search-wrap');
+      const dropdown = document.getElementById('searchDropdown');
+      if (wrap && dropdown && !wrap.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // 2. Navigation Tabs
+    function switchTab(tab) {
+      ['screener', 'rrg', 'ipos', 'positions'].forEach(function(t) {
+        document.getElementById('sec-' + t).classList.add('hidden');
+        document.getElementById('tab-' + t).classList.remove('active');
+      });
+      document.getElementById('sec-' + tab).classList.remove('hidden');
+      document.getElementById('tab-' + tab).classList.add('active');
+      if (tab === 'rrg') {
+        drawRRGChart();
+      }
+    }
+
+    // 3. Breadth Header
+    function renderBreadth() {
+      const b = marketData.market_breadth || {};
+      document.getElementById('bTotal').innerText = b.total_scanned !== undefined ? b.total_scanned : '-';
+      document.getElementById('b20').innerText = b.above_20ema_pct !== undefined ? b.above_20ema_pct + '%' : '-';
+      document.getElementById('b50').innerText = b.above_50ema_pct !== undefined ? b.above_50ema_pct + '%' : '-';
+      document.getElementById('b200').innerText = b.above_200sma_pct !== undefined ? b.above_200sma_pct + '%' : '-';
+    }
+
+    // 4. Watchlists & Screener
+    function saveWatchlists() {
+      localStorage.setItem('cm_watchlists', JSON.stringify(watchlists));
+      renderWatchlistTabs();
+      renderStocks();
+    }
+
+    function renderWatchlistTabs() {
+      const container = document.getElementById('watchlistTabs');
+      container.innerHTML = '';
+      Object.keys(watchlists).forEach(function(name) {
+        const isActive = name === activeWatchlist;
+        const count = watchlists[name] === null ? (marketData.stocks || []).length : watchlists[name].length;
+        container.innerHTML += '<button onclick="selectWatchlist(\'' + escAttr(name) + '\')" class="btn ' + (isActive ? 'btn-emerald' : '') + '">' + escHtml(name) + ' (' + count + ')</button>';
+      });
+      const delBtn = document.getElementById('deleteWlBtn');
+      if (activeWatchlist === 'Default Universe') {
+        delBtn.classList.add('hidden');
+      } else {
+        delBtn.classList.remove('hidden');
+      }
+    }
+
+    function selectWatchlist(name) {
+      activeWatchlist = name;
+      renderWatchlistTabs();
+      renderStocks();
+    }
+
+    function createWatchlist() {
+      const name = prompt('Enter new watchlist name (e.g., Breakout Watch, Earnings):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!watchlists[clean]) {
+        watchlists[clean] = [];
+      }
+      activeWatchlist = clean;
+      saveWatchlists();
+    }
+
+    function deleteCurrentWatchlist() {
+      if (activeWatchlist === 'Default Universe') return;
+      if (confirm('Delete watchlist "' + activeWatchlist + '"?')) {
+        delete watchlists[activeWatchlist];
+        activeWatchlist = 'Default Universe';
+        saveWatchlists();
+      }
+    }
+
+    async function syncCustomTickerAndRefresh(symbol) {
+      const token = localStorage.getItem('gh_pat');
+      const statusEl = document.getElementById('lastUpdated');
+      if (!token) {
+        statusEl.innerText = 'Added ' + symbol + '. Set GitHub Token in Positions tab to auto-fetch live data.';
+        return;
+      }
+
+      statusEl.innerText = 'Syncing ' + symbol + ' & running fast single-stock scan...';
+      const apiBase = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO;
+
+      try {
+        const getRes = await fetch(apiBase + '/contents/custom_tickers.json?ref=main&t=' + Date.now(), {
+          cache: 'no-store',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+        let tickers = [];
+        let sha = null;
+        if (getRes.ok) {
+          const data = await getRes.json();
+          sha = data.sha;
+          tickers = JSON.parse(atob(stripNewlines(data.content)));
+        }
+
+        if (!tickers.includes(symbol)) {
+          tickers.push(symbol);
+          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(tickers, null, 2))));
+          const payload = {
+            message: 'Add custom ticker ' + symbol,
+            content: encoded
+          };
+          if (sha) {
+            payload.sha = sha;
+          }
+          const putRes = await fetch(apiBase + '/contents/custom_tickers.json', {
+            method: 'PUT',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(function() { return {}; });
+            throw new Error('Save HTTP ' + putRes.status + ': ' + (errJson.message || 'Unknown'));
+          }
+        }
+
+        const runRes = await fetch(apiBase + '/actions/workflows/daily_scan.yml/dispatches', {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ref: 'main',
+            inputs: { ticker: symbol }
+          })
+        });
+        if (!runRes.ok) {
+          throw new Error('Workflow Trigger HTTP ' + runRes.status);
+        }
+
+        let attempts = 0;
+        const poller = setInterval(async function() {
+          attempts++;
+          statusEl.innerText = 'Scanning ' + symbol + ' on GitHub... (' + (attempts * 5) + 's)';
+          try {
+            const fresh = await fetch(apiBase + '/contents/market_data.json?t=' + Date.now(), {
+              cache: 'no-store',
+              headers: {
+                Authorization: 'Bearer ' + token,
+                Accept: 'application/vnd.github.v3.raw'
+              }
+            });
+            if (fresh.ok) {
+              const newData = await fresh.json();
+              const found = (newData.stocks || []).some(function(s) { return s.symbol === symbol; });
+              if (found || attempts >= 18) {
+                clearInterval(poller);
+                marketData = newData;
+                statusEl.innerText = 'Last Updated: ' + (marketData.last_updated || 'Ready');
+                renderBreadth();
+                renderWatchlistTabs();
+                renderStocks();
+                renderPositions();
+              }
+            }
+          } catch (err) {}
+        }, 5000);
+      } catch (e) {
+        statusEl.innerText = 'Sync error: ' + e.message;
+      }
+    }
+
+    async function toggleStockInWatchlist(symbol, targetList) {
+      let listName = targetList || activeWatchlist;
+      if (listName === 'Default Universe') {
+        const customLists = Object.keys(watchlists).filter(function(k) { return k !== 'Default Universe'; });
+        if (!customLists.length) {
+          alert('Create a custom watchlist first using "+ New Watchlist"!');
+          return;
+        }
+        listName = customLists[0];
+      }
+      const list = watchlists[listName] || [];
+      const idx = list.indexOf(symbol);
+      const isAdding = idx === -1;
+
+      if (isAdding) {
+        list.push(symbol);
+      } else {
+        list.splice(idx, 1);
+      }
+      watchlists[listName] = list;
+      saveWatchlists();
+
+      const alreadyScanned = (marketData.stocks || []).some(function(s) { return s.symbol === symbol; });
+      if (isAdding && !alreadyScanned) {
+        await syncCustomTickerAndRefresh(symbol);
+      }
+    }
+
+    function handleSearchBox() {
+      const q = document.getElementById('searchInput').value.trim().toUpperCase();
+      const dropdown = document.getElementById('searchDropdown');
+      renderStocks();
+
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const matches = (marketData.stocks || []).filter(function(s) { return s.symbol.includes(q); }).slice(0, 8);
+      const exactInScanned = (marketData.stocks || []).some(function(s) { return s.symbol === q; });
+      const targetList = activeWatchlist === 'Default Universe'
+        ? (Object.keys(watchlists).find(function(k) { return k !== 'Default Universe'; }) || null)
+        : activeWatchlist;
+
+      let html = matches.map(function(s) {
+        const safeSym = escHtml(s.symbol);
+        const attrSym = escAttr(s.symbol);
+        const inList = targetList && (watchlists[targetList] || []).includes(s.symbol);
+        const btnHtml = targetList
+          ? '<button onclick="toggleStockInWatchlist(\'' + attrSym + '\', \'' + escAttr(targetList) + '\'); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-rose' : 'btn-emerald') + '">' + (inList ? 'Remove' : '+ ' + escHtml(targetList)) + '</button>'
+          : '';
+        return '<div class="search-item"><div onclick="loadChart(\'' + attrSym + '\'); document.getElementById(\'searchDropdown\').classList.add(\'hidden\');" style="cursor:pointer;"><span class="font-bold">' + safeSym + '</span> <span class="text-muted">₹' + s.close + '</span></div>' + btnHtml + '</div>';
+      }).join('');
+
+      if (!exactInScanned && isValidTicker(q)) {
+        const safeQ = escHtml(q);
+        const attrQ = escAttr(q);
+        const inList = targetList && (watchlists[targetList] || []).includes(q);
+        const btnHtml = targetList
+          ? '<button onclick="toggleStockInWatchlist(\'' + attrQ + '\', \'' + escAttr(targetList) + '\'); handleSearchBox();" class="btn btn-sm ' + (inList ? 'btn-rose' : 'btn-emerald') + '">' + (inList ? 'Remove' : '+ ' + escHtml(targetList)) + '</button>'
+          : '';
+        html += '<div class="search-item" style="background:var(--sky-bg);"><div onclick="loadChart(\'' + attrQ + '\'); document.getElementById(\'searchDropdown\').classList.add(\'hidden\');" style="cursor:pointer;"><span class="text-blue">' + safeQ + '</span> <span class="text-muted">(Open Chart)</span></div>' + btnHtml + '</div>';
+      }
+
+      if (!html) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+    }
+
+    function filterSetup(setup) {
+      currentSetup = setup;
+      document.querySelectorAll('.setup-btn').forEach(function(btn) {
+        btn.classList.remove('btn-emerald');
+        if (btn.innerText === setup || (setup === 'ALL' && btn.innerText === 'All Stocks')) {
+          btn.classList.add('btn-emerald');
+        }
+      });
+      renderStocks();
+    }
+
+    function getSetupBadgeClass(tag) {
+      if (tag === 'Stage 2 Uptrend') return 'badge badge-stage2';
+      if (tag === 'Tight Setup') return 'badge badge-tight';
+      if (tag === 'Volume Breakout') return 'badge badge-vol';
+      if (tag === 'Near 52W High') return 'badge badge-52w';
+      return 'badge badge-custom';
+    }
+
+    function renderStocks() {
+      const q = document.getElementById('searchInput').value.trim().toUpperCase();
+      const tbody = document.getElementById('stockTableBody');
+      tbody.innerHTML = '';
+
+      const allowedSymbols = watchlists[activeWatchlist];
+      const scannedMap = new Map((marketData.stocks || []).map(function(s) { return [s.symbol, s]; }));
+
+      let sourceList = [];
+      if (allowedSymbols === null) {
+        sourceList = marketData.stocks || [];
+      } else {
+        sourceList = allowedSymbols.map(function(sym) {
+          return scannedMap.get(sym) || {
+            symbol: sym,
+            close: null,
+            change_pct: null,
+            rel_vol: null,
+            rs_vs_nifty: null,
+            setups: ['Pending Scan']
+          };
+        });
+      }
+
+      const filtered = sourceList.filter(function(s) {
+        const matchText = s.symbol.includes(q);
+        const matchSetup = currentSetup === 'ALL' || (s.setups && s.setups.includes(currentSetup));
+        return matchText && matchSetup;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:24px;">No stocks match your current watchlist or filter. Use the search box above to add any NSE ticker!</td></tr>';
+        return;
+      }
+
+      const targetList = activeWatchlist === 'Default Universe'
+        ? (Object.keys(watchlists).find(function(k) { return k !== 'Default Universe'; }) || null)
+        : activeWatchlist;
+
+      filtered.forEach(function(s) {
+        const safeSym = escHtml(s.symbol);
+        const attrSym = escAttr(s.symbol);
+        const hasData = s.close !== null;
+        const chgClass = !hasData ? 'text-muted' : (s.change_pct >= 0 ? 'text-green' : 'text-red');
+        const badges = (s.setups || []).map(function(tag) {
+          return '<span class="' + getSetupBadgeClass(tag) + '">' + escHtml(tag) + '</span>';
+        }).join('');
+        const inTarget = targetList && (watchlists[targetList] || []).includes(s.symbol);
+        const tvUrl = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(s.symbol);
+        const wlBtn = targetList
+          ? '<button onclick="toggleStockInWatchlist(\'' + attrSym + '\', \'' + escAttr(targetList) + '\')" class="btn btn-sm ' + (inTarget ? 'btn-rose' : 'btn-sky') + '">' + (inTarget ? '− Remove' : '+ Add') + '</button>'
+          : '';
+
+        tbody.innerHTML +=
+          '<tr onclick="loadChart(\'' + attrSym + '\')" style="cursor:pointer;">' +
+            '<td><a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="tv-pill">' + safeSym + ' ↗</a></td>' +
+            '<td class="font-bold">' + (hasData ? '₹' + s.close : '<span class="text-muted">-</span>') + '</td>' +
+            '<td class="' + chgClass + '">' + (hasData ? (s.change_pct > 0 ? '+' : '') + s.change_pct + '%' : '-') + '</td>' +
+            '<td>' + (hasData ? s.rel_vol + 'x' : '-') + '</td>' +
+            '<td class="' + (hasData && s.rs_vs_nifty >= 0 ? 'text-green' : 'text-muted') + '">' + (hasData ? (s.rs_vs_nifty > 0 ? '+' : '') + s.rs_vs_nifty + '%' : '-') + '</td>' +
+            '<td>' + (badges || '<span class="text-muted">-</span>') + '</td>' +
+            '<td style="text-align:right;" onclick="event.stopPropagation()">' + wlBtn + '</td>' +
+          '</tr>';
+      });
+    }
+
+    function loadChart(symbol) {
+      document.getElementById('chartTitle').innerText = 'Chart: ' + symbol;
+      document.getElementById('tvExternalLink').href = 'https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(symbol);
+      document.getElementById('tv_chart_container').innerHTML = '';
+      if (typeof TradingView !== 'undefined') {
+        new TradingView.widget({
+          autosize: true,
+          symbol: 'BSE:' + symbol,
+          interval: 'D',
+          timezone: 'Asia/Kolkata',
+          theme: 'dark',
+          style: '1',
+          locale: 'en',
+          enable_publishing: false,
+          hide_side_toolbar: true,
+          studies: ['MASimple@tv-basicstudies', 'MAExp@tv-basicstudies'],
+          container_id: 'tv_chart_container'
+        });
+      }
+    }
+
+    // 5. Sector RRG (HiDPI Canvas + Smoothed Curved Tails + Filter Pills)
+    function toggleRRGSector(sectorName) {
+      if (hiddenSectors.has(sectorName)) {
+        hiddenSectors.delete(sectorName);
+      } else {
+        hiddenSectors.add(sectorName);
+      }
+      renderRRG();
+    }
+
+    function setRRGPreset(mode) {
+      const core = ['Auto', 'Bank', 'IT', 'Pharma', 'Metal', 'FMCG', 'Energy', 'Realty'];
+      const all = (marketData.sector_rrg || []).map(function(s) { return s.sector; });
+      if (mode === 'CORE') {
+        hiddenSectors = new Set(all.filter(function(s) { return !core.includes(s); }));
+      } else {
+        hiddenSectors.clear();
+      }
+      renderRRG();
+    }
+
+    function drawRRGChart() {
+      const canvas = document.getElementById('rrgCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const W = 860;
+      const H = 500;
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const pad = { top: 30, right: 36, bottom: 44, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const sectors = (marketData.sector_rrg || []).filter(function(s) { return !hiddenSectors.has(s.sector); });
+      let maxDev = 5;
+      sectors.forEach(function(s) {
+        const pts = (s.tail && s.tail.length) ? s.tail : [{ x: s.rs_ratio, y: s.rs_momentum }];
+        pts.forEach(function(p) {
+          maxDev = Math.max(maxDev, Math.abs(p.x - 100) + 1.5, Math.abs(p.y - 100) + 1.5);
+        });
+      });
+      maxDev = Math.ceil(maxDev);
+      const minVal = 100 - maxDev;
+      const maxVal = 100 + maxDev;
+
+      function toX(val) { return pad.left + ((val - minVal) / (maxVal - minVal)) * plotW; }
+      function toY(val) { return pad.top + plotH - ((val - minVal) / (maxVal - minVal)) * plotH; }
+      const cx = toX(100);
+      const cy = toY(100);
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Quadrant Gradients
+      const gImp = ctx.createLinearGradient(pad.left, pad.top, cx, cy);
+      gImp.addColorStop(0, 'rgba(14, 116, 185, 0.55)');
+      gImp.addColorStop(1, 'rgba(15, 23, 42, 0.25)');
+      ctx.fillStyle = gImp;
+      ctx.fillRect(pad.left, pad.top, cx - pad.left, cy - pad.top);
+
+      const gLead = ctx.createLinearGradient(W - pad.right, pad.top, cx, cy);
+      gLead.addColorStop(0, 'rgba(16, 155, 72, 0.55)');
+      gLead.addColorStop(1, 'rgba(15, 23, 42, 0.25)');
+      ctx.fillStyle = gLead;
+      ctx.fillRect(cx, pad.top, W - pad.right - cx, cy - pad.top);
+
+      const gLag = ctx.createLinearGradient(pad.left, H - pad.bottom, cx, cy);
+      gLag.addColorStop(0, 'rgba(185, 28, 28, 0.55)');
+      gLag.addColorStop(1, 'rgba(15, 23, 42, 0.25)');
+      ctx.fillStyle = gLag;
+      ctx.fillRect(pad.left, cy, cx - pad.left, H - pad.bottom - cy);
+
+      const gWeak = ctx.createLinearGradient(W - pad.right, H - pad.bottom, cx, cy);
+      gWeak.addColorStop(0, 'rgba(180, 130, 15, 0.50)');
+      gWeak.addColorStop(1, 'rgba(15, 23, 42, 0.25)');
+      ctx.fillStyle = gWeak;
+      ctx.fillRect(cx, cy, W - pad.right - cx, H - pad.bottom - cy);
+
+      // Grid & Ticks
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px sans-serif';
+      const step = maxDev <= 8 ? 2 : 5;
+
+      for (let v = Math.ceil(minVal); v <= Math.floor(maxVal); v++) {
+        if ((v - 100) % step !== 0) continue;
+        const gx = toX(v);
+        const gy = toY(v);
+        ctx.beginPath(); ctx.moveTo(gx, pad.top); ctx.lineTo(gx, H - pad.bottom); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(W - pad.right, gy); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(v, gx, H - pad.bottom + 18);
+        ctx.textAlign = 'right';
+        ctx.fillText(v, pad.left - 8, gy + 4);
+      }
+
+      // Center 100/100 Crosshairs
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, pad.top); ctx.lineTo(cx, H - pad.bottom); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.left, cy); ctx.lineTo(W - pad.right, cy); ctx.stroke();
+
+      // Watermark Titles
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
+      ctx.textAlign = 'center';
+      ctx.fillText('IMPROVING', pad.left + (cx - pad.left) / 2, pad.top + (cy - pad.top) / 2);
+      ctx.fillText('LEADING', cx + (W - pad.right - cx) / 2, pad.top + (cy - pad.top) / 2);
+      ctx.fillText('LAGGING', pad.left + (cx - pad.left) / 2, cy + (H - pad.bottom - cy) / 2 + 6);
+      ctx.fillText('WEAKENING', cx + (W - pad.right - cx) / 2, cy + (H - pad.bottom - cy) / 2 + 6);
+
+      ctx.font = '11px sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Jdk RS-Ratio (Trend)', pad.left + plotW / 2, H - 8);
+      ctx.save();
+      ctx.translate(15, pad.top + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Jdk RS-Momentum', 0, 0);
+      ctx.restore();
+
+      const colorMap = {
+        Leading: '#22c55e',
+        Improving: '#38bdf8',
+        Weakening: '#facc15',
+        Lagging: '#f87171'
+      };
+
+      sectors.forEach(function(sec) {
+        const col = colorMap[sec.quadrant] || '#ffffff';
+        const rawPts = (sec.tail && sec.tail.length) ? sec.tail : [{ x: sec.rs_ratio, y: sec.rs_momentum }];
+        const pts = rawPts.map(function(p) {
+          return { px: toX(p.x), py: toY(p.y) };
+        });
+
+        if (pts.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 6;
+          ctx.lineWidth = 2.5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pts[0].px, pts[0].py);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const xc = (pts[i].px + pts[i + 1].px) / 2;
+            const yc = (pts[i].py + pts[i + 1].py) / 2;
+            ctx.quadraticCurveTo(pts[i].px, pts[i].py, xc, yc);
+          }
+          ctx.lineTo(pts[pts.length - 1].px, pts[pts.length - 1].py);
+          ctx.stroke();
+          ctx.restore();
+
+          for (let i = 0; i < pts.length - 1; i++) {
+            ctx.fillStyle = col;
+            ctx.globalAlpha = 0.35 + (i / pts.length) * 0.5;
+            ctx.beginPath();
+            ctx.arc(pts[i].px, pts[i].py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        const head = pts[pts.length - 1];
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(head.px, head.py, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.font = 'bold 11px sans-serif';
+        const textW = ctx.measureText(sec.sector).width;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.80)';
+        ctx.fillRect(head.px + 7, head.py - 8, textW + 6, 15);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.fillText(sec.sector, head.px + 10, head.py + 3);
+      });
+
+      ctx.restore();
+    }
+
+    function renderRRG() {
+      const filterBar = document.getElementById('rrgFilterBar');
+      if (filterBar) {
+        const allSectors = marketData.sector_rrg || [];
+        let pills =
+          '<button onclick="setRRGPreset(\'CORE\')" class="btn btn-sm">Core 8 Sectors</button>' +
+          '<button onclick="setRRGPreset(\'ALL\')" class="btn btn-sm">Show All (' + allSectors.length + ')</button>';
+        allSectors.forEach(function(s) {
+          const active = !hiddenSectors.has(s.sector);
+          pills += '<button onclick="toggleRRGSector(\'' + escAttr(s.sector) + '\')" class="btn btn-sm ' + (active ? 'btn-dark' : '') + '" style="opacity:' + (active ? '1' : '0.45') + ';">' + escHtml(s.sector) + '</button>';
+        });
+        filterBar.innerHTML = pills;
+      }
+
+      drawRRGChart();
+      const tbody = document.getElementById('rrgTableBody');
+      tbody.innerHTML = '';
+      (marketData.sector_rrg || []).forEach(function(sec) {
+        const qClass = sec.quadrant === 'Leading' ? 'text-green' : (sec.quadrant === 'Improving' ? 'text-blue' : (sec.quadrant === 'Weakening' ? 'text-amber' : 'text-red'));
+        tbody.innerHTML +=
+          '<tr>' +
+            '<td class="font-bold">' + escHtml(sec.sector) + '</td>' +
+            '<td>' + sec.rs_ratio + '</td>' +
+            '<td>' + sec.rs_momentum + '</td>' +
+            '<td class="' + qClass + '">' + escHtml(sec.quadrant) + '</td>' +
+          '</tr>';
+      });
+    }
+
+    // 6. IPO Tracker
+    function renderIPOs() {
+      const tbody = document.getElementById('ipoTableBody');
+      tbody.innerHTML = '';
+      const ipos = marketData.ipos || [];
+      if (!ipos.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:24px;">No active IPO data available right now. Run the daily scanner to refresh.</td></tr>';
+        return;
+      }
+      ipos.forEach(function(ipo) {
+        tbody.innerHTML +=
+          '<tr>' +
+            '<td class="font-bold">' + escHtml(ipo.company || '-') + '</td>' +
+            '<td>' + escHtml(ipo.symbol || '-') + '</td>' +
+            '<td><span class="badge badge-stage2">' + escHtml(ipo.status || 'Active') + '</span></td>' +
+            '<td>' + escHtml(ipo.open_date || '-') + '</td>' +
+            '<td>' + escHtml(ipo.close_date || '-') + '</td>' +
+            '<td class="font-bold">' + escHtml(ipo.price_band || 'TBA') + '</td>' +
+            '<td>' + escHtml(ipo.subscription_times || '-') + '</td>' +
+          '</tr>';
+      });
+    }
+
+    // 7. Positions & GitHub Auto-Sync (with 409 SHA Conflict Retry)
+    async function loadPositionsFromGitHub() {
+      const statusEl = document.getElementById('syncStatus');
+      const token = localStorage.getItem('gh_pat');
+      try {
+        const headers = token ? { Authorization: 'Bearer ' + token } : {};
+        const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: headers
+        });
+        if (res.ok) {
+          const data = await res.json();
+          fileSha = data.sha;
+          positions = JSON.parse(atob(stripNewlines(data.content)));
+          statusEl.innerHTML = token
+            ? '<span class="text-green">● Auto-Sync Connected</span>'
+            : '<span class="text-amber">● Read-Only (Set GitHub Token to enable auto-save)</span>';
+        } else {
+          statusEl.innerHTML = token
+            ? '<span class="text-amber">● positions.json not found yet</span>'
+            : '<span class="text-muted">Set GitHub Token to sync private repo</span>';
+        }
+      } catch (e) {
+        statusEl.innerText = 'Could not load positions.json';
+      }
+      renderPositions();
+    }
+
+    async function savePositionsToGitHub(retryOnConflict) {
+      if (retryOnConflict === undefined) retryOnConflict = true;
+      const token = localStorage.getItem('gh_pat');
+      const statusEl = document.getElementById('syncStatus');
+      if (!token) {
+        alert('Please click "🔑 Set GitHub Token" first so your website can save directly to GitHub.');
+        return;
+      }
+      statusEl.innerHTML = '<span class="text-blue">Saving to GitHub...</span>';
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(positions, null, 2))));
+      const payload = {
+        message: 'Update positions.json from MyChartMaze dashboard',
+        content: encoded
+      };
+      if (fileSha) {
+        payload.sha = fileSha;
+      }
+      const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH, {
+        method: 'PUT',
+        headers: {
+          Authorization: 'Bearer ' + token,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        fileSha = updated.content.sha;
+        statusEl.innerHTML = '<span class="text-green">✓ Saved to GitHub!</span>';
+      } else if (res.status === 409 && retryOnConflict) {
+        const freshRes = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now(), {
+          cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        if (freshRes.ok) {
+          const freshData = await freshRes.json();
+          fileSha = freshData.sha;
+          return savePositionsToGitHub(false);
+        }
+        statusEl.innerHTML = '<span class="text-red">Save failed (HTTP 409 Conflict)</span>';
+      } else {
+        statusEl.innerHTML = '<span class="text-red">Save failed (HTTP ' + res.status + ')</span>';
+      }
+    }
+
+    function setGitHubToken() {
+      const t = prompt('Paste your GitHub Fine-Grained Token (stored privately in your browser only):');
+      if (t && t.trim()) {
+        localStorage.setItem('gh_pat', t.trim());
+        loadPositionsFromGitHub();
+      }
+    }
+
+    async function addPosition(e) {
+      e.preventDefault();
+      positions.push({
+        symbol: document.getElementById('posSymbol').value.trim().toUpperCase(),
+        entry: parseFloat(document.getElementById('posEntry').value),
+        qty: parseInt(document.getElementById('posQty').value, 10),
+        rule: document.getElementById('posRule').value,
+        custom_val: parseFloat(document.getElementById('posCustomVal').value) || null
+      });
+      e.target.reset();
+      renderPositions();
+      await savePositionsToGitHub();
+    }
+
+    async function removePosition(idx) {
+      positions.splice(idx, 1);
+      renderPositions();
+      await savePositionsToGitHub();
+    }
+
+    function renderPositions() {
+      const tbody = document.getElementById('posTableBody');
+      tbody.innerHTML = '';
+      if (!positions.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-muted" style="text-align:center;padding:20px;">No active positions logged. Add a stock above to monitor exit alerts.</td></tr>';
+        return;
+      }
+      positions.forEach(function(p, idx) {
+        const stock = (marketData.stocks || []).find(function(s) { return s.symbol === p.symbol; });
+        const cmp = stock ? stock.close : p.entry;
+        const pnl = ((cmp - p.entry) * p.qty).toFixed(2);
+        const pnlPct = p.entry > 0 ? (((cmp - p.entry) / p.entry) * 100).toFixed(2) : '0.00';
+        let breached = false;
+        let ruleLabel = p.rule;
+
+        if (stock) {
+          if (p.rule === 'EMA_10') { breached = cmp < stock.ema10; ruleLabel = '10 EMA (₹' + stock.ema10 + ')'; }
+          if (p.rule === 'EMA_20') { breached = cmp < stock.ema20; ruleLabel = '20 EMA (₹' + stock.ema20 + ')'; }
+          if (p.rule === 'EMA_50') { breached = cmp < stock.ema50; ruleLabel = '50 EMA (₹' + stock.ema50 + ')'; }
+          if (p.rule === 'SMA_200') {
+            if (stock.sma200 > 0) {
+              breached = cmp < stock.sma200;
+              ruleLabel = '200 SMA (₹' + stock.sma200 + ')';
+            } else {
+              breached = false;
+              ruleLabel = '200 SMA (N/A)';
+            }
+          }
+        }
+        if (p.rule === 'HARD_SL' && p.custom_val) {
+          breached = cmp <= p.custom_val;
+          ruleLabel = 'Hard SL (₹' + p.custom_val + ')';
+        }
+
+        tbody.innerHTML +=
+          '<tr>' +
+            '<td class="font-bold">' + escHtml(p.symbol) + '</td>' +
+            '<td>₹' + p.entry + '</td>' +
+            '<td>₹' + cmp + '</td>' +
+            '<td>' + p.qty + '</td>' +
+            '<td class="' + (parseFloat(pnl) >= 0 ? 'text-green' : 'text-red') + '">₹' + pnl + ' (' + pnlPct + '%)</td>' +
+            '<td>' + escHtml(ruleLabel) + '</td>' +
+            '<td>' + (breached ? '<span class="badge" style="background:var(--rose-bg);color:var(--rose);border-color:var(--rose-border);">EXIT TRIGGERED</span>' : '<span class="badge badge-stage2">SAFE</span>') + '</td>' +
+            '<td><button onclick="removePosition(' + idx + ')" class="btn btn-sm btn-rose">Remove</button></td>' +
+          '</tr>';
+      });
+    }
+
+    // 8. Initialize Dashboard
+    async function init() {
+      try {
+        const token = localStorage.getItem('gh_pat');
+        let res;
+        if (token) {
+          res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/market_data.json?t=' + Date.now(), {
+            cache: 'no-store',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github.v3.raw'
+            }
+          });
+        }
+        if (!res || !res.ok) {
+          res = await fetch('./market_data.json?t=' + Date.now(), { cache: 'no-store' });
+        }
+        marketData = await res.json();
+        document.getElementById('lastUpdated').innerText = 'Last Updated: ' + (marketData.last_updated || 'Ready');
+      } catch (e) {
+        document.getElementById('lastUpdated').innerText = 'Error loading market_data.json';
+        return;
+      }
+
+      try {
+        renderBreadth();
+        renderWatchlistTabs();
+        renderStocks();
+        renderRRG();
+        renderIPOs();
+        await loadPositionsFromGitHub();
+        loadChart('RELIANCE');
+      } catch (renderErr) {
+        console.error('Render note:', renderErr);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
