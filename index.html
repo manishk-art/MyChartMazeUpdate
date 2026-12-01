@@ -519,9 +519,7 @@
         const isActive = name === activeWatchlist;
         const listVal = watchlists[name];
         const count = Array.isArray(listVal) ? listVal.length : allStocks.length;
-        container.innerHTML +=
-          '<button onclick="selectWatchlist('' + escAttr(name) + '')" class="btn btn-sm ' + (isActive ? 'btn-primary' : '') + '">' +
-          escHtml(name) + ' (' + count + ')</button>';
+        container.innerHTML += '<button onclick="selectWatchlist('' + escAttr(name) + '')" class="btn btn-sm ' + (isActive ? 'btn-primary' : '') + '">' + escHtml(name) + ' (' + count + ')</button>';
       });
       const delBtn = document.getElementById('deleteWlBtn');
       const isDefault = !Array.isArray(watchlists[activeWatchlist]);
