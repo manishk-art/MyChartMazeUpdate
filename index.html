@@ -446,18 +446,21 @@
 
     function escHtml(str) {
       return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .split('&').join('&amp;')
+        .split('<').join('&lt;')
+        .split('>').join('&gt;')
+        .split('"').join('&quot;')
+        .split(String.fromCharCode(39)).join('&#39;');
     }
 
     function escAttr(str) {
+      const sq = String.fromCharCode(39);
+      const bs = String.fromCharCode(92);
       return String(str == null ? '' : str)
-        .replace(/\/g, '\\')
-        .replace(/'/g, "\'");
+        .split(bs).join(bs + bs)
+        .split(sq).join(bs + sq);
     }
+
 
     async function sha256(text) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
