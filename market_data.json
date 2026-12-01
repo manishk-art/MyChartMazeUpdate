@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01 12:47 UTC",
+  "last_updated": "2026-12-01 17:43 UTC",
   "market_breadth": {
     "total_scanned": 104,
     "above_20ema_pct": 80.8,
@@ -1929,5 +1929,177 @@
       ]
     }
   ],
-  "ipos": []
+  "ipos": [
+    {
+      "company": "Shreyas Fabtech NSE SMEU",
+      "symbol": "SHREYASFABTE",
+      "status": "Open / Upcoming",
+      "open_date": "7-Dec",
+      "close_date": "9-Dec",
+      "price_band": "70",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Integris Medtech IPOU",
+      "symbol": "INTEGRISMEDT",
+      "status": "Open / Upcoming",
+      "open_date": "4-Dec",
+      "close_date": "8-Dec",
+      "price_band": "473",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Shree Balajee Tapes & Packaging NSE SMEU",
+      "symbol": "SHREEBALAJEE",
+      "status": "Open / Upcoming",
+      "open_date": "4-Dec",
+      "close_date": "8-Dec",
+      "price_band": "114",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Tmc Transformers (India) IPOU",
+      "symbol": "TMCTRANSFORM",
+      "status": "Open / Upcoming",
+      "open_date": "4-Dec",
+      "close_date": "8-Dec",
+      "price_band": "642",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Travelstack Tech IPOU",
+      "symbol": "TRAVELSTACKT",
+      "status": "Open / Upcoming",
+      "open_date": "4-Dec",
+      "close_date": "8-Dec",
+      "price_band": "175",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Vishwas Refoils & Consumer BSE SMEU",
+      "symbol": "VISHWASREFOI",
+      "status": "Open / Upcoming",
+      "open_date": "3-Dec",
+      "close_date": "7-Dec",
+      "price_band": "90",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Encube Ethicals IPOU",
+      "symbol": "ENCUBEETHICA",
+      "status": "Open / Upcoming",
+      "open_date": "3-Dec",
+      "close_date": "7-Dec",
+      "price_band": "657",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Monomark Engineering IPOU",
+      "symbol": "MONOMARKENGI",
+      "status": "Open / Upcoming",
+      "open_date": "2-Dec",
+      "close_date": "4-Dec",
+      "price_band": "65",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Swara Baby Products IPOU",
+      "symbol": "SWARABABYPRO",
+      "status": "Open / Upcoming",
+      "open_date": "2-Dec",
+      "close_date": "4-Dec",
+      "price_band": "111",
+      "subscription_times": "-"
+    },
+    {
+      "company": "Matangi Rubber IPOO",
+      "symbol": "MATANGIRUBBE",
+      "status": "Open / Upcoming",
+      "open_date": "1-Dec GMP: 34",
+      "close_date": "3-Dec",
+      "price_band": "172",
+      "subscription_times": "9.68x"
+    },
+    {
+      "company": "A J Packaging NSE SMEO",
+      "symbol": "AJPACKAGINGN",
+      "status": "Open / Upcoming",
+      "open_date": "1-Dec GMP: 26",
+      "close_date": "3-Dec",
+      "price_band": "180",
+      "subscription_times": "5.02x"
+    },
+    {
+      "company": "Airpro Technology NSE SMEC",
+      "symbol": "AIRPROTECHNO",
+      "status": "Open / Upcoming",
+      "open_date": "27-Nov GMP: 3",
+      "close_date": "1-Dec GMP: 0",
+      "price_band": "99",
+      "subscription_times": "1.8x"
+    },
+    {
+      "company": "Foodlink F&B Holdings IPOC",
+      "symbol": "FOODLINKFBHO",
+      "status": "Open / Upcoming",
+      "open_date": "26-Nov GMP: 7",
+      "close_date": "30-Nov GMP: 1",
+      "price_band": "191",
+      "subscription_times": "3.1x"
+    },
+    {
+      "company": "Shree Siddhivinayak Greentech Industries NSE SMECAllotted",
+      "symbol": "SHREESIDDHIV",
+      "status": "Open / Upcoming",
+      "open_date": "25-Nov GMP: 25",
+      "close_date": "27-Nov GMP: 1",
+      "price_band": "142",
+      "subscription_times": "1.69x"
+    },
+    {
+      "company": "Watrana Rentals NSE SME[email\u00a0protected] (-0.82%)",
+      "symbol": "WATRANARENTA",
+      "status": "Open / Upcoming",
+      "open_date": "19-Nov GMP: 67",
+      "close_date": "23-Nov GMP: 40",
+      "price_band": "245",
+      "subscription_times": "150.48x"
+    },
+    {
+      "company": "Name",
+      "symbol": "NAME",
+      "status": "Open / Upcoming",
+      "open_date": "Open",
+      "close_date": "Close",
+      "price_band": "Price (\u20b9)",
+      "subscription_times": "Sub"
+    },
+    {
+      "company": "Mahanadi Coalfields IPO[email\u00a0protected] (-1.47%)",
+      "symbol": "MAHANADICOAL",
+      "status": "Open / Upcoming",
+      "open_date": "19-Nov GMP: 1.8",
+      "close_date": "23-Nov GMP: 0",
+      "price_band": "136",
+      "subscription_times": "1.52x"
+    },
+    {
+      "company": "Crystal Crop Protection IPO[email\u00a0protected] (2.21%)",
+      "symbol": "CRYSTALCROPP",
+      "status": "Open / Upcoming",
+      "open_date": "18-Nov GMP: 18",
+      "close_date": "20-Nov GMP: 14.5",
+      "price_band": "272",
+      "subscription_times": "17.68x"
+    },
+    {
+      "company": "Antala Industries BSE SME[email\u00a0protected] (-20%)",
+      "symbol": "ANTALAINDUST",
+      "status": "Open / Upcoming",
+      "open_date": "29-Oct",
+      "close_date": "5-Nov",
+      "price_band": "66",
+      "subscription_times": "12.79x"
+    }
+  ]
 }
