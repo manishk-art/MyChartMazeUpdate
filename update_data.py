@@ -12,7 +12,6 @@ def get_nse_universe():
     """Dynamically fetches NSE index constituents from Wikipedia + custom_tickers.json."""
     symbols = set()
 
-    # 1. Load user's custom tickers added from the website
     if os.path.exists("custom_tickers.json"):
         try:
             with open("custom_tickers.json", "r") as f:
@@ -23,7 +22,6 @@ def get_nse_universe():
         except Exception as e:
             print(f"Note reading custom_tickers.json: {e}")
 
-    # 2. Fetch live Nifty 50 & Nifty Next 50 from Wikipedia
     wiki_urls = [
         "https://en.wikipedia.org/wiki/NIFTY_50",
         "https://en.wikipedia.org/wiki/NIFTY_Next_50"
@@ -163,7 +161,6 @@ def run_screener():
         "above_200sma_pct": round((above_200 / valid_200_count) * 100, 1) if valid_200_count else 0,
     }
 
-    # Batch download all sector indices in 1 HTTP call instead of 19 sequential calls
     sector_rrg = []
     nifty_weekly = nifty["Close"].resample("W-FRI").last().dropna()
     sector_tickers = list(SECTORS.values())
@@ -219,18 +216,17 @@ def run_screener():
 
 
 def fetch_ipos():
-    """Fetches live, upcoming, and recent Indian IPOs from public JSON endpoints."""
+    """Fetches live, upcoming, and recent Indian IPOs from cloud-friendly JSON endpoints."""
     print("Fetching Indian IPO data...")
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
-        "Referer": "https://investorgain.com"
+        "Referer": "https://www.investorgain.com/"
     }
     ipos = []
 
-    # Primary: InvestorGain live IPO & GMP JSON feed
     try:
-        api_url = "https://investorgain.com"
+        api_url = "https://webnodejs.investorgain.com/cloud/report/data-read/331/1/12/2026/2026-27/0/all?search=&v=23-54"
         res = requests.get(api_url, headers=headers, timeout=15)
         if res.status_code == 200:
             rows = res.json().get("reportTableData", [])
@@ -259,10 +255,9 @@ def fetch_ipos():
     except Exception as e:
         print(f"InvestorGain JSON API note: {e}")
 
-    # Fallback: BSE India Public Issues JSON API (cloud-friendly)
     try:
-        bse_url = "https://bseindia.com"
-        res = requests.get(bse_url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://bseindia.com"}, timeout=15)
+        bse_url = "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue/w"
+        res = requests.get(bse_url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.bseindia.com/"}, timeout=15)
         if res.status_code == 200:
             for item in res.json().get("Table", [])[:20]:
                 comp = str(item.get("Scrip_Name", "")).strip()
