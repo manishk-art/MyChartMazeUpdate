@@ -1040,32 +1040,36 @@
 
     function renderRRG() {
       const filterBar = document.getElementById('rrgFilterBar');
+      const allSectors = marketData.sector_rrg || [];
       if (filterBar) {
-        const allSectors = marketData.sector_rrg || [];
         let pills =
           '<button onclick="setRRGPreset(\'CORE\')" class="btn btn-sm">Core 8 Sectors</button>' +
           '<button onclick="setRRGPreset(\'ALL\')" class="btn btn-sm">Show All (' + allSectors.length + ')</button>';
         allSectors.forEach(function(s) {
           const active = !hiddenSectors.has(s.sector);
-          pills += '<button onclick="toggleRRGSector(\'' + escAttr(s.sector) + '\')" class="btn btn-sm ' + (active ? 'btn-dark' : '') + '" style="opacity:' + (active ? '1' : '0.45') + ';">' + escHtml(s.sector) + '</button>';
+          const safeName = String(s.sector || '').split("'").join("\\'");
+          pills += '<button onclick="toggleRRGSector(\'' + safeName + '\')" class="btn btn-sm ' + (active ? 'btn-dark' : '') + '" style="opacity:' + (active ? '1' : '0.45') + ';">' + s.sector + '</button>';
         });
         filterBar.innerHTML = pills;
       }
 
       drawRRGChart();
+
       const tbody = document.getElementById('rrgTableBody');
+      if (!tbody) return;
       tbody.innerHTML = '';
-      (marketData.sector_rrg || []).forEach(function(sec) {
+      allSectors.forEach(function(sec) {
         const qClass = sec.quadrant === 'Leading' ? 'text-green' : (sec.quadrant === 'Improving' ? 'text-blue' : (sec.quadrant === 'Weakening' ? 'text-amber' : 'text-red'));
         tbody.innerHTML +=
           '<tr>' +
-            '<td class="font-bold">' + escHtml(sec.sector) + '</td>' +
+            '<td class="font-bold">' + sec.sector + '</td>' +
             '<td>' + sec.rs_ratio + '</td>' +
             '<td>' + sec.rs_momentum + '</td>' +
-            '<td class="' + qClass + '">' + escHtml(sec.quadrant) + '</td>' +
+            '<td class="font-bold ' + qClass + '">' + sec.quadrant + '</td>' +
           '</tr>';
       });
     }
+
 
     // 6. IPO Tracker
     function renderIPOs() {
