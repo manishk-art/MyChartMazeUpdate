@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-12-09 12:05 UTC",
+  "last_updated": "2026-12-10 12:05 UTC",
   "market_breadth": {
     "total_scanned": 100,
-    "above_20ema_pct": 65.0,
-    "above_50ema_pct": 72.0,
-    "above_200sma_pct": 62.0
+    "above_20ema_pct": 53.0,
+    "above_50ema_pct": 64.0,
+    "above_200sma_pct": 63.0
   },
   "sector_rrg": [
     {
       "sector": "Auto",
-      "rs_ratio": 97.71,
-      "rs_momentum": 100.24,
+      "rs_ratio": 97.93,
+      "rs_momentum": 100.32,
       "quadrant": "Improving",
       "tail": [
         {
@@ -34,15 +34,15 @@
           "y": 100.04
         },
         {
-          "x": 97.71,
-          "y": 100.24
+          "x": 97.93,
+          "y": 100.32
         }
       ]
     },
     {
       "sector": "IT",
-      "rs_ratio": 100.76,
-      "rs_momentum": 97.19,
+      "rs_ratio": 100.51,
+      "rs_momentum": 97.11,
       "quadrant": "Weakening",
       "tail": [
         {
@@ -66,15 +66,15 @@
           "y": 96.81
         },
         {
-          "x": 100.76,
-          "y": 97.19
+          "x": 100.51,
+          "y": 97.11
         }
       ]
     },
     {
       "sector": "Bank",
-      "rs_ratio": 101.71,
-      "rs_momentum": 101.01,
+      "rs_ratio": 101.78,
+      "rs_momentum": 101.03,
       "quadrant": "Leading",
       "tail": [
         {
@@ -98,15 +98,15 @@
           "y": 100.68
         },
         {
-          "x": 101.71,
-          "y": 101.01
+          "x": 101.78,
+          "y": 101.03
         }
       ]
     },
     {
       "sector": "PSU Bank",
-      "rs_ratio": 103.11,
-      "rs_momentum": 102.12,
+      "rs_ratio": 103.35,
+      "rs_momentum": 102.2,
       "quadrant": "Leading",
       "tail": [
         {
@@ -130,15 +130,15 @@
           "y": 101.84
         },
         {
-          "x": 103.11,
-          "y": 102.12
+          "x": 103.35,
+          "y": 102.2
         }
       ]
     },
     {
       "sector": "Financial Services",
-      "rs_ratio": 101.09,
-      "rs_momentum": 100.8,
+      "rs_ratio": 101.1,
+      "rs_momentum": 100.81,
       "quadrant": "Leading",
       "tail": [
         {
@@ -162,15 +162,15 @@
           "y": 100.8
         },
         {
-          "x": 101.09,
-          "y": 100.8
+          "x": 101.1,
+          "y": 100.81
         }
       ]
     },
     {
       "sector": "Pharma",
-      "rs_ratio": 100.86,
-      "rs_momentum": 98.69,
+      "rs_ratio": 100.99,
+      "rs_momentum": 98.74,
       "quadrant": "Weakening",
       "tail": [
         {
@@ -194,15 +194,15 @@
           "y": 98.07
         },
         {
-          "x": 100.86,
-          "y": 98.69
+          "x": 100.99,
+          "y": 98.74
         }
       ]
     },
     {
       "sector": "Metal",
-      "rs_ratio": 91.39,
-      "rs_momentum": 95.55,
+      "rs_ratio": 91.23,
+      "rs_momentum": 95.49,
       "quadrant": "Lagging",
       "tail": [
         {
@@ -226,15 +226,15 @@
           "y": 95.46
         },
         {
-          "x": 91.39,
-          "y": 95.55
+          "x": 91.23,
+          "y": 95.49
         }
       ]
     },
     {
       "sector": "FMCG",
-      "rs_ratio": 98.78,
-      "rs_momentum": 100.65,
+      "rs_ratio": 98.9,
+      "rs_momentum": 100.69,
       "quadrant": "Improving",
       "tail": [
         {
@@ -258,15 +258,15 @@
           "y": 100.22
         },
         {
-          "x": 98.78,
-          "y": 100.65
+          "x": 98.9,
+          "y": 100.69
         }
       ]
     },
     {
       "sector": "Energy",
-      "rs_ratio": 94.42,
-      "rs_momentum": 97.75,
+      "rs_ratio": 94.51,
+      "rs_momentum": 97.78,
       "quadrant": "Lagging",
       "tail": [
         {
@@ -290,15 +290,15 @@
           "y": 97.48
         },
         {
-          "x": 94.42,
-          "y": 97.75
+          "x": 94.51,
+          "y": 97.78
         }
       ]
     },
     {
       "sector": "Realty",
-      "rs_ratio": 100.56,
-      "rs_momentum": 101.61,
+      "rs_ratio": 100.64,
+      "rs_momentum": 101.63,
       "quadrant": "Leading",
       "tail": [
         {
@@ -322,15 +322,15 @@
           "y": 101.37
         },
         {
-          "x": 100.56,
-          "y": 101.61
+          "x": 100.64,
+          "y": 101.63
         }
       ]
     },
     {
       "sector": "Infra",
-      "rs_ratio": 97.54,
-      "rs_momentum": 99.19,
+      "rs_ratio": 97.44,
+      "rs_momentum": 99.16,
       "quadrant": "Lagging",
       "tail": [
         {
@@ -354,15 +354,15 @@
           "y": 99.43
         },
         {
-          "x": 97.54,
-          "y": 99.19
+          "x": 97.44,
+          "y": 99.16
         }
       ]
     },
     {
       "sector": "Consumption",
-      "rs_ratio": 98.95,
-      "rs_momentum": 100.12,
+      "rs_ratio": 99.11,
+      "rs_momentum": 100.18,
       "quadrant": "Improving",
       "tail": [
         {
@@ -386,15 +386,15 @@
           "y": 99.92
         },
         {
-          "x": 98.95,
-          "y": 100.12
+          "x": 99.11,
+          "y": 100.18
         }
       ]
     },
     {
       "sector": "PSE",
-      "rs_ratio": 94.99,
-      "rs_momentum": 97.84,
+      "rs_ratio": 95.13,
+      "rs_momentum": 97.89,
       "quadrant": "Lagging",
       "tail": [
         {
@@ -418,8 +418,8 @@
           "y": 97.48
         },
         {
-          "x": 94.99,
-          "y": 97.84
+          "x": 95.13,
+          "y": 97.89
         }
       ]
     }
@@ -427,15 +427,15 @@
   "stocks": [
     {
       "symbol": "ABB",
-      "close": 7291.0,
-      "change_pct": -2.91,
-      "ema10": 7312.39,
-      "ema20": 7169.85,
-      "ema50": 7042.82,
-      "sma200": 6870.81,
-      "rel_vol": 0.75,
-      "dist_52w_pct": -6.91,
-      "rs_vs_nifty": -11.11,
+      "close": 7419.0,
+      "change_pct": 1.76,
+      "ema10": 7331.77,
+      "ema20": 7193.58,
+      "ema50": 7057.58,
+      "sma200": 6878.93,
+      "rel_vol": 0.82,
+      "dist_52w_pct": -5.28,
+      "rs_vs_nifty": -8.39,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup"
@@ -443,97 +443,97 @@
     },
     {
       "symbol": "ADANIENSOL",
-      "close": 1290.0,
-      "change_pct": -4.03,
-      "ema10": 1350.88,
-      "ema20": 1371.21,
-      "ema50": 1387.82,
-      "sma200": 1371.85,
-      "rel_vol": 2.42,
-      "dist_52w_pct": -27.89,
-      "rs_vs_nifty": -16.41,
+      "close": 1327.8,
+      "change_pct": 2.93,
+      "ema10": 1346.68,
+      "ema20": 1367.07,
+      "ema50": 1385.47,
+      "sma200": 1373.48,
+      "rel_vol": 1.03,
+      "dist_52w_pct": -25.78,
+      "rs_vs_nifty": -14.49,
       "setups": []
     },
     {
       "symbol": "ADANIENT",
-      "close": 2514.0,
-      "change_pct": -2.06,
-      "ema10": 2600.99,
-      "ema20": 2629.63,
-      "ema50": 2694.93,
-      "sma200": 2673.77,
-      "rel_vol": 1.43,
-      "dist_52w_pct": -22.53,
-      "rs_vs_nifty": -23.97,
+      "close": 2512.7,
+      "change_pct": -0.05,
+      "ema10": 2584.93,
+      "ema20": 2618.5,
+      "ema50": 2687.78,
+      "sma200": 2675.42,
+      "rel_vol": 0.9,
+      "dist_52w_pct": -22.57,
+      "rs_vs_nifty": -23.73,
       "setups": []
     },
     {
       "symbol": "ADANIGREEN",
-      "close": 1186.0,
-      "change_pct": -2.02,
-      "ema10": 1242.87,
-      "ema20": 1284.1,
-      "ema50": 1311.14,
-      "sma200": 1276.36,
-      "rel_vol": 0.73,
-      "dist_52w_pct": -27.31,
+      "close": 1185.0,
+      "change_pct": -0.08,
+      "ema10": 1232.34,
+      "ema20": 1274.66,
+      "ema50": 1306.19,
+      "sma200": 1277.33,
+      "rel_vol": 0.67,
+      "dist_52w_pct": -27.37,
       "rs_vs_nifty": -17.1,
       "setups": []
     },
     {
       "symbol": "ADANIPORTS",
-      "close": 1909.0,
-      "change_pct": 0.1,
-      "ema10": 1906.32,
-      "ema20": 1895.86,
-      "ema50": 1852.38,
-      "sma200": 1709.67,
-      "rel_vol": 0.58,
-      "dist_52w_pct": -3.54,
-      "rs_vs_nifty": 3.49,
+      "close": 1882.8,
+      "change_pct": -1.37,
+      "ema10": 1902.04,
+      "ema20": 1894.62,
+      "ema50": 1853.57,
+      "sma200": 1711.42,
+      "rel_vol": 2.55,
+      "dist_52w_pct": -4.86,
+      "rs_vs_nifty": 1.29,
       "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup",
         "Near 52W High"
       ]
     },
     {
       "symbol": "ADANIPOWER",
-      "close": 185.7,
-      "change_pct": -0.66,
-      "ema10": 196.19,
-      "ema20": 198.96,
-      "ema50": 200.28,
-      "sma200": 199.39,
-      "rel_vol": 4.95,
-      "dist_52w_pct": -26.95,
-      "rs_vs_nifty": -18.37,
-      "setups": []
+      "close": 189.5,
+      "change_pct": 2.05,
+      "ema10": 194.98,
+      "ema20": 198.05,
+      "ema50": 199.85,
+      "sma200": 199.63,
+      "rel_vol": 2.59,
+      "dist_52w_pct": -25.45,
+      "rs_vs_nifty": -17.89,
+      "setups": [
+        "Volume Breakout"
+      ]
     },
     {
       "symbol": "AMBUJACEM",
-      "close": 366.9,
-      "change_pct": -1.74,
-      "ema10": 376.07,
-      "ema20": 378.57,
-      "ema50": 380.34,
-      "sma200": 417.57,
-      "rel_vol": 0.78,
-      "dist_52w_pct": -35.66,
-      "rs_vs_nifty": -17.14,
+      "close": 363.8,
+      "change_pct": -0.84,
+      "ema10": 373.84,
+      "ema20": 377.16,
+      "ema50": 379.69,
+      "sma200": 416.77,
+      "rel_vol": 0.57,
+      "dist_52w_pct": -36.21,
+      "rs_vs_nifty": -17.48,
       "setups": []
     },
     {
       "symbol": "APOLLOHOSP",
-      "close": 9360.0,
-      "change_pct": 0.11,
-      "ema10": 9235.21,
-      "ema20": 9045.7,
-      "ema50": 8752.43,
-      "sma200": 8322.39,
-      "rel_vol": 0.66,
-      "dist_52w_pct": -0.58,
-      "rs_vs_nifty": -2.34,
+      "close": 9275.0,
+      "change_pct": -0.91,
+      "ema10": 9242.44,
+      "ema20": 9067.54,
+      "ema50": 8772.92,
+      "sma200": 8330.72,
+      "rel_vol": 0.44,
+      "dist_52w_pct": -1.49,
+      "rs_vs_nifty": -3.87,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup",
@@ -542,15 +542,15 @@
     },
     {
       "symbol": "ASIANPAINT",
-      "close": 2575.8,
-      "change_pct": -0.92,
-      "ema10": 2573.43,
-      "ema20": 2551.34,
-      "ema50": 2510.2,
-      "sma200": 2502.59,
-      "rel_vol": 0.71,
-      "dist_52w_pct": -10.64,
-      "rs_vs_nifty": -5.95,
+      "close": 2572.7,
+      "change_pct": -0.12,
+      "ema10": 2573.3,
+      "ema20": 2553.37,
+      "ema50": 2512.65,
+      "sma200": 2503.6,
+      "rel_vol": 0.34,
+      "dist_52w_pct": -10.75,
+      "rs_vs_nifty": -4.9,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup"
@@ -558,15 +558,15 @@
     },
     {
       "symbol": "AXISBANK",
-      "close": 1418.3,
-      "change_pct": -0.61,
-      "ema10": 1415.21,
-      "ema20": 1386.96,
-      "ema50": 1331.27,
-      "sma200": 1288.95,
-      "rel_vol": 0.68,
-      "dist_52w_pct": -3.04,
-      "rs_vs_nifty": 2.84,
+      "close": 1424.0,
+      "change_pct": 0.4,
+      "ema10": 1416.8,
+      "ema20": 1390.48,
+      "ema50": 1334.91,
+      "sma200": 1289.28,
+      "rel_vol": 0.43,
+      "dist_52w_pct": -2.65,
+      "rs_vs_nifty": 5.57,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup",
@@ -575,110 +575,110 @@
     },
     {
       "symbol": "BAJAJ-AUTO",
-      "close": 10304.0,
-      "change_pct": 0.53,
-      "ema10": 10328.39,
-      "ema20": 10438.38,
-      "ema50": 10594.4,
-      "sma200": 10381.3,
-      "rel_vol": 0.77,
-      "dist_52w_pct": -17.37,
-      "rs_vs_nifty": -21.86,
+      "close": 10225.0,
+      "change_pct": -0.77,
+      "ema10": 10309.59,
+      "ema20": 10418.06,
+      "ema50": 10579.91,
+      "sma200": 10384.61,
+      "rel_vol": 0.6,
+      "dist_52w_pct": -18.0,
+      "rs_vs_nifty": -22.75,
       "setups": []
     },
     {
       "symbol": "BAJAJFINSV",
-      "close": 1831.0,
-      "change_pct": -0.18,
-      "ema10": 1830.18,
-      "ema20": 1829.23,
-      "ema50": 1821.16,
-      "sma200": 1835.21,
-      "rel_vol": 0.65,
-      "dist_52w_pct": -13.57,
-      "rs_vs_nifty": -14.74,
+      "close": 1835.5,
+      "change_pct": 0.25,
+      "ema10": 1831.15,
+      "ema20": 1829.83,
+      "ema50": 1821.72,
+      "sma200": 1834.15,
+      "rel_vol": 0.75,
+      "dist_52w_pct": -13.36,
+      "rs_vs_nifty": -14.11,
       "setups": []
     },
     {
       "symbol": "BAJAJHLDNG",
-      "close": 11424.0,
-      "change_pct": -0.72,
-      "ema10": 11756.18,
-      "ema20": 11629.24,
-      "ema50": 11325.27,
-      "sma200": 10629.32,
-      "rel_vol": 0.73,
-      "dist_52w_pct": -11.43,
-      "rs_vs_nifty": -4.31,
-      "setups": []
-    },
-    {
-      "symbol": "BAJFINANCE",
-      "close": 1090.9,
-      "change_pct": 0.96,
-      "ema10": 1086.2,
-      "ema20": 1077.48,
-      "ema50": 1049.35,
-      "sma200": 986.43,
-      "rel_vol": 0.79,
-      "dist_52w_pct": -7.27,
-      "rs_vs_nifty": -6.27,
+      "close": 11833.0,
+      "change_pct": 3.58,
+      "ema10": 11770.15,
+      "ema20": 11648.64,
+      "ema50": 11345.19,
+      "sma200": 10633.82,
+      "rel_vol": 1.49,
+      "dist_52w_pct": -8.26,
+      "rs_vs_nifty": -1.07,
       "setups": [
         "Stage 2 Uptrend"
       ]
     },
     {
+      "symbol": "BAJFINANCE",
+      "close": 1073.4,
+      "change_pct": -1.6,
+      "ema10": 1083.88,
+      "ema20": 1077.09,
+      "ema50": 1050.29,
+      "sma200": 986.76,
+      "rel_vol": 0.42,
+      "dist_52w_pct": -8.76,
+      "rs_vs_nifty": -6.99,
+      "setups": []
+    },
+    {
       "symbol": "BANKBARODA",
-      "close": 294.5,
-      "change_pct": 0.7,
-      "ema10": 285.3,
-      "ema20": 277.55,
-      "ema50": 262.7,
-      "sma200": 258.22,
-      "rel_vol": 0.72,
-      "dist_52w_pct": -6.6,
-      "rs_vs_nifty": 15.08,
+      "close": 294.8,
+      "change_pct": 0.1,
+      "ema10": 287.02,
+      "ema20": 279.19,
+      "ema50": 263.96,
+      "sma200": 258.28,
+      "rel_vol": 0.93,
+      "dist_52w_pct": -6.5,
+      "rs_vs_nifty": 15.78,
       "setups": [
         "Stage 2 Uptrend"
       ]
     },
     {
       "symbol": "BEL",
-      "close": 411.7,
-      "change_pct": 0.6,
-      "ema10": 413.15,
-      "ema20": 407.46,
-      "ema50": 399.18,
-      "sma200": 412.09,
-      "rel_vol": 0.98,
-      "dist_52w_pct": -12.92,
-      "rs_vs_nifty": -7.28,
+      "close": 419.3,
+      "change_pct": 1.85,
+      "ema10": 414.27,
+      "ema20": 408.59,
+      "ema50": 399.97,
+      "sma200": 412.01,
+      "rel_vol": 1.47,
+      "dist_52w_pct": -11.32,
+      "rs_vs_nifty": -6.69,
       "setups": []
     },
     {
       "symbol": "BHARTIARTL",
-      "close": 2030.9,
-      "change_pct": -0.14,
-      "ema10": 2063.15,
-      "ema20": 2064.93,
-      "ema50": 2009.95,
-      "sma200": 1887.71,
-      "rel_vol": 1.29,
-      "dist_52w_pct": -6.54,
-      "rs_vs_nifty": 0.36,
+      "close": 2000.0,
+      "change_pct": -1.52,
+      "ema10": 2051.67,
+      "ema20": 2058.75,
+      "ema50": 2009.56,
+      "sma200": 1887.69,
+      "rel_vol": 1.32,
+      "dist_52w_pct": -7.96,
+      "rs_vs_nifty": -0.36,
       "setups": []
     },
     {
       "symbol": "BOSCHLTD",
-      "close": 56900.0,
-      "change_pct": 0.75,
-      "ema10": 54089.09,
-      "ema20": 52239.2,
-      "ema50": 49602.03,
-      "sma200": 41592.87,
-      "rel_vol": 1.05,
-      "dist_52w_pct": -0.74,
-      "rs_vs_nifty": 9.29,
+      "close": 56820.0,
+      "change_pct": -0.14,
+      "ema10": 54585.62,
+      "ema20": 52675.47,
+      "ema50": 49885.06,
+      "sma200": 41700.71,
+      "rel_vol": 0.78,
+      "dist_52w_pct": -1.41,
+      "rs_vs_nifty": 7.65,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -686,97 +686,96 @@
     },
     {
       "symbol": "BPCL",
-      "close": 297.15,
-      "change_pct": -0.78,
-      "ema10": 298.75,
-      "ema20": 300.78,
-      "ema50": 302.08,
-      "sma200": 309.07,
-      "rel_vol": 0.51,
-      "dist_52w_pct": -24.13,
-      "rs_vs_nifty": -14.22,
+      "close": 295.8,
+      "change_pct": -0.45,
+      "ema10": 298.22,
+      "ema20": 300.31,
+      "ema50": 301.84,
+      "sma200": 308.67,
+      "rel_vol": 0.5,
+      "dist_52w_pct": -24.47,
+      "rs_vs_nifty": -11.47,
       "setups": []
     },
     {
       "symbol": "BRITANNIA",
-      "close": 4944.0,
-      "change_pct": 0.81,
-      "ema10": 4924.54,
-      "ema20": 4899.0,
-      "ema50": 4898.43,
-      "sma200": 5253.06,
-      "rel_vol": 0.9,
-      "dist_52w_pct": -19.85,
-      "rs_vs_nifty": -11.14,
+      "close": 4895.0,
+      "change_pct": -0.99,
+      "ema10": 4919.17,
+      "ema20": 4898.62,
+      "ema50": 4898.29,
+      "sma200": 5247.5,
+      "rel_vol": 0.85,
+      "dist_52w_pct": -20.64,
+      "rs_vs_nifty": -12.16,
+      "setups": []
+    },
+    {
+      "symbol": "BSE",
+      "close": 4039.0,
+      "change_pct": -1.83,
+      "ema10": 4030.68,
+      "ema20": 3939.77,
+      "ema50": 3736.71,
+      "sma200": 3505.99,
+      "rel_vol": 0.91,
+      "dist_52w_pct": -8.93,
+      "rs_vs_nifty": 10.19,
       "setups": [
+        "Stage 2 Uptrend",
         "Tight Setup"
       ]
     },
     {
-      "symbol": "BSE",
-      "close": 4114.5,
-      "change_pct": 1.64,
-      "ema10": 4028.84,
-      "ema20": 3929.33,
-      "ema50": 3724.38,
-      "sma200": 3499.78,
-      "rel_vol": 1.03,
-      "dist_52w_pct": -7.23,
-      "rs_vs_nifty": 10.21,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
       "symbol": "CANBK",
-      "close": 136.0,
-      "change_pct": 2.29,
-      "ema10": 132.84,
-      "ema20": 131.31,
-      "ema50": 128.04,
-      "sma200": 129.15,
-      "rel_vol": 1.32,
-      "dist_52w_pct": -13.75,
-      "rs_vs_nifty": 0.49,
+      "close": 135.8,
+      "change_pct": -0.15,
+      "ema10": 133.38,
+      "ema20": 131.74,
+      "ema50": 128.34,
+      "sma200": 129.12,
+      "rel_vol": 1.03,
+      "dist_52w_pct": -13.88,
+      "rs_vs_nifty": 0.1,
       "setups": []
     },
     {
       "symbol": "CGPOWER",
-      "close": 810.0,
-      "change_pct": 0.01,
-      "ema10": 810.43,
-      "ema20": 811.17,
-      "ema50": 827.12,
-      "sma200": 836.35,
-      "rel_vol": 0.61,
-      "dist_52w_pct": -17.42,
-      "rs_vs_nifty": -18.68,
+      "close": 803.9,
+      "change_pct": -0.75,
+      "ema10": 809.24,
+      "ema20": 810.48,
+      "ema50": 826.21,
+      "sma200": 836.92,
+      "rel_vol": 0.99,
+      "dist_52w_pct": -18.04,
+      "rs_vs_nifty": -20.55,
       "setups": []
     },
     {
       "symbol": "CHOLAFIN",
-      "close": 1767.7,
-      "change_pct": 0.47,
-      "ema10": 1774.31,
-      "ema20": 1773.88,
-      "ema50": 1745.06,
-      "sma200": 1680.99,
-      "rel_vol": 1.15,
-      "dist_52w_pct": -9.46,
-      "rs_vs_nifty": -13.54,
+      "close": 1766.9,
+      "change_pct": -0.05,
+      "ema10": 1772.96,
+      "ema20": 1773.22,
+      "ema50": 1745.92,
+      "sma200": 1681.26,
+      "rel_vol": 0.6,
+      "dist_52w_pct": -9.51,
+      "rs_vs_nifty": -11.92,
       "setups": []
     },
     {
       "symbol": "CIPLA",
-      "close": 1487.0,
-      "change_pct": -0.79,
-      "ema10": 1465.27,
-      "ema20": 1442.4,
-      "ema50": 1411.83,
-      "sma200": 1368.6,
-      "rel_vol": 0.72,
-      "dist_52w_pct": -2.52,
-      "rs_vs_nifty": -2.59,
+      "close": 1492.0,
+      "change_pct": 0.34,
+      "ema10": 1470.13,
+      "ema20": 1447.12,
+      "ema50": 1414.97,
+      "sma200": 1369.34,
+      "rel_vol": 0.85,
+      "dist_52w_pct": -2.19,
+      "rs_vs_nifty": -1.02,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -784,59 +783,58 @@
     },
     {
       "symbol": "COALINDIA",
-      "close": 389.2,
-      "change_pct": -0.49,
-      "ema10": 390.3,
-      "ema20": 391.52,
-      "ema50": 395.36,
-      "sma200": 412.64,
-      "rel_vol": 0.97,
-      "dist_52w_pct": -16.6,
-      "rs_vs_nifty": -13.87,
+      "close": 385.9,
+      "change_pct": -0.85,
+      "ema10": 389.5,
+      "ema20": 390.99,
+      "ema50": 394.99,
+      "sma200": 412.59,
+      "rel_vol": 0.93,
+      "dist_52w_pct": -17.31,
+      "rs_vs_nifty": -14.63,
       "setups": []
     },
     {
       "symbol": "CUMMINSIND",
-      "close": 4295.0,
-      "change_pct": 0.5,
-      "ema10": 4269.67,
-      "ema20": 4274.78,
-      "ema50": 4458.95,
-      "sma200": 5011.12,
-      "rel_vol": 0.31,
-      "dist_52w_pct": -29.01,
-      "rs_vs_nifty": -23.8,
-      "setups": [
-        "Tight Setup"
-      ]
+      "close": 4227.9,
+      "change_pct": -1.56,
+      "ema10": 4262.07,
+      "ema20": 4270.31,
+      "ema50": 4449.9,
+      "sma200": 5009.82,
+      "rel_vol": 0.62,
+      "dist_52w_pct": -30.12,
+      "rs_vs_nifty": -24.93,
+      "setups": []
     },
     {
       "symbol": "DIVISLAB",
-      "close": 12628.0,
-      "change_pct": -0.61,
-      "ema10": 12368.73,
-      "ema20": 11841.23,
-      "ema50": 10787.57,
-      "sma200": 7986.29,
-      "rel_vol": 0.87,
-      "dist_52w_pct": -2.79,
-      "rs_vs_nifty": 26.38,
+      "close": 12733.0,
+      "change_pct": 0.83,
+      "ema10": 12434.96,
+      "ema20": 11926.16,
+      "ema50": 10863.86,
+      "sma200": 8019.33,
+      "rel_vol": 0.66,
+      "dist_52w_pct": -1.98,
+      "rs_vs_nifty": 24.16,
       "setups": [
         "Stage 2 Uptrend",
+        "Tight Setup",
         "Near 52W High"
       ]
     },
     {
       "symbol": "DLF",
-      "close": 788.0,
-      "change_pct": -1.94,
-      "ema10": 793.39,
-      "ema20": 779.24,
-      "ema50": 738.45,
-      "sma200": 638.54,
-      "rel_vol": 1.05,
-      "dist_52w_pct": -3.43,
-      "rs_vs_nifty": 7.95,
+      "close": 788.5,
+      "change_pct": 0.06,
+      "ema10": 792.5,
+      "ema20": 780.12,
+      "ema50": 740.42,
+      "sma200": 639.3,
+      "rel_vol": 0.59,
+      "dist_52w_pct": -3.37,
+      "rs_vs_nifty": 7.98,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -844,30 +842,28 @@
     },
     {
       "symbol": "DMART",
-      "close": 3585.0,
-      "change_pct": 2.63,
-      "ema10": 3541.39,
-      "ema20": 3512.23,
-      "ema50": 3527.28,
-      "sma200": 3914.26,
-      "rel_vol": 2.46,
-      "dist_52w_pct": -22.8,
-      "rs_vs_nifty": -12.55,
-      "setups": [
-        "Volume Breakout"
-      ]
+      "close": 3538.0,
+      "change_pct": -1.31,
+      "ema10": 3540.77,
+      "ema20": 3514.68,
+      "ema50": 3527.7,
+      "sma200": 3912.55,
+      "rel_vol": 1.03,
+      "dist_52w_pct": -23.82,
+      "rs_vs_nifty": -13.72,
+      "setups": []
     },
     {
       "symbol": "DRREDDY",
-      "close": 1444.0,
-      "change_pct": -0.19,
-      "ema10": 1410.31,
-      "ema20": 1389.98,
-      "ema50": 1335.19,
-      "sma200": 1263.38,
-      "rel_vol": 0.96,
-      "dist_52w_pct": -0.57,
-      "rs_vs_nifty": 17.02,
+      "close": 1417.0,
+      "change_pct": -1.87,
+      "ema10": 1411.52,
+      "ema20": 1392.56,
+      "ema50": 1338.4,
+      "sma200": 1264.15,
+      "rel_vol": 0.84,
+      "dist_52w_pct": -2.43,
+      "rs_vs_nifty": 14.29,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -875,15 +871,15 @@
     },
     {
       "symbol": "EICHERMOT",
-      "close": 8229.0,
-      "change_pct": -0.21,
-      "ema10": 8125.33,
-      "ema20": 7986.96,
-      "ema50": 7741.62,
-      "sma200": 7425.73,
-      "rel_vol": 0.61,
-      "dist_52w_pct": -1.57,
-      "rs_vs_nifty": -1.93,
+      "close": 8252.0,
+      "change_pct": 0.28,
+      "ema10": 8148.36,
+      "ema20": 8012.2,
+      "ema50": 7761.64,
+      "sma200": 7427.35,
+      "rel_vol": 0.34,
+      "dist_52w_pct": -1.29,
+      "rs_vs_nifty": -2.31,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup",
@@ -892,45 +888,44 @@
     },
     {
       "symbol": "ENRIN",
-      "close": 3375.0,
-      "change_pct": 0.6,
-      "ema10": 3279.86,
-      "ema20": 3184.77,
-      "ema50": 3122.41,
-      "sma200": 3186.81,
-      "rel_vol": 0.49,
-      "dist_52w_pct": -14.94,
-      "rs_vs_nifty": -1.08,
+      "close": 3414.0,
+      "change_pct": 1.16,
+      "ema10": 3304.25,
+      "ema20": 3206.6,
+      "ema50": 3133.84,
+      "sma200": 3189.83,
+      "rel_vol": 0.64,
+      "dist_52w_pct": -13.96,
+      "rs_vs_nifty": -2.13,
       "setups": []
     },
     {
       "symbol": "ETERNAL",
-      "close": 402.35,
-      "change_pct": 6.05,
-      "ema10": 378.9,
-      "ema20": 370.71,
-      "ema50": 352.8,
-      "sma200": 291.47,
-      "rel_vol": 3.35,
-      "dist_52w_pct": -0.81,
-      "rs_vs_nifty": 16.24,
+      "close": 406.65,
+      "change_pct": 1.07,
+      "ema10": 383.94,
+      "ema20": 374.13,
+      "ema50": 354.91,
+      "sma200": 292.07,
+      "rel_vol": 1.47,
+      "dist_52w_pct": -0.82,
+      "rs_vs_nifty": 17.63,
       "setups": [
         "Stage 2 Uptrend",
-        "Volume Breakout",
         "Near 52W High"
       ]
     },
     {
       "symbol": "GAIL",
-      "close": 198.5,
-      "change_pct": -1.24,
-      "ema10": 193.63,
-      "ema20": 189.88,
-      "ema50": 182.88,
-      "sma200": 168.89,
-      "rel_vol": 0.82,
-      "dist_52w_pct": -2.22,
-      "rs_vs_nifty": 3.6,
+      "close": 201.38,
+      "change_pct": 1.45,
+      "ema10": 195.04,
+      "ema20": 190.97,
+      "ema50": 183.6,
+      "sma200": 169.08,
+      "rel_vol": 1.51,
+      "dist_52w_pct": -0.8,
+      "rs_vs_nifty": 6.2,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -938,91 +933,89 @@
     },
     {
       "symbol": "GODREJCP",
-      "close": 898.3,
-      "change_pct": -0.04,
-      "ema10": 915.96,
-      "ema20": 907.76,
-      "ema50": 895.31,
-      "sma200": 982.31,
-      "rel_vol": 1.18,
-      "dist_52w_pct": -28.0,
-      "rs_vs_nifty": -4.33,
+      "close": 892.0,
+      "change_pct": -0.7,
+      "ema10": 911.6,
+      "ema20": 906.26,
+      "ema50": 895.18,
+      "sma200": 980.85,
+      "rel_vol": 0.78,
+      "dist_52w_pct": -28.5,
+      "rs_vs_nifty": -5.07,
       "setups": []
     },
     {
       "symbol": "GRASIM",
-      "close": 3139.2,
-      "change_pct": 0.64,
-      "ema10": 3107.77,
-      "ema20": 3100.62,
-      "ema50": 3089.53,
-      "sma200": 3015.82,
-      "rel_vol": 0.75,
-      "dist_52w_pct": -7.97,
-      "rs_vs_nifty": -14.13,
+      "close": 3171.1,
+      "change_pct": 1.02,
+      "ema10": 3119.28,
+      "ema20": 3107.33,
+      "ema50": 3092.73,
+      "sma200": 3017.15,
+      "rel_vol": 1.16,
+      "dist_52w_pct": -7.04,
+      "rs_vs_nifty": -12.92,
       "setups": [
         "Stage 2 Uptrend"
       ]
     },
     {
       "symbol": "HAL",
-      "close": 5438.0,
-      "change_pct": -1.22,
-      "ema10": 5334.62,
-      "ema20": 5184.26,
-      "ema50": 5001.52,
-      "sma200": 4536.99,
-      "rel_vol": 0.52,
-      "dist_52w_pct": -2.43,
-      "rs_vs_nifty": 2.82,
+      "close": 5475.0,
+      "change_pct": 0.68,
+      "ema10": 5360.14,
+      "ema20": 5211.95,
+      "ema50": 5020.08,
+      "sma200": 4543.45,
+      "rel_vol": 1.6,
+      "dist_52w_pct": -3.88,
+      "rs_vs_nifty": 0.0,
       "setups": [
         "Stage 2 Uptrend",
-        "Tight Setup",
         "Near 52W High"
       ]
     },
     {
       "symbol": "HCLTECH",
-      "close": 1604.6,
-      "change_pct": 3.19,
-      "ema10": 1477.88,
-      "ema20": 1439.26,
-      "ema50": 1383.49,
-      "sma200": 1274.16,
-      "rel_vol": 2.14,
-      "dist_52w_pct": -6.37,
-      "rs_vs_nifty": 17.01,
+      "close": 1556.5,
+      "change_pct": -3.0,
+      "ema10": 1492.17,
+      "ema20": 1450.43,
+      "ema50": 1390.27,
+      "sma200": 1274.9,
+      "rel_vol": 0.99,
+      "dist_52w_pct": -9.18,
+      "rs_vs_nifty": 14.15,
       "setups": [
-        "Stage 2 Uptrend",
-        "Volume Breakout"
+        "Stage 2 Uptrend"
       ]
     },
     {
       "symbol": "HDFCAMC",
-      "close": 2664.2,
-      "change_pct": 2.02,
-      "ema10": 2636.91,
-      "ema20": 2618.36,
-      "ema50": 2550.39,
-      "sma200": 2542.65,
-      "rel_vol": 1.17,
-      "dist_52w_pct": -6.17,
-      "rs_vs_nifty": 0.36,
+      "close": 2678.6,
+      "change_pct": 0.54,
+      "ema10": 2644.49,
+      "ema20": 2624.1,
+      "ema50": 2555.42,
+      "sma200": 2542.13,
+      "rel_vol": 0.49,
+      "dist_52w_pct": -5.66,
+      "rs_vs_nifty": 0.63,
       "setups": [
         "Stage 2 Uptrend"
       ]
     },
     {
       "symbol": "HDFCBANK",
-      "close": 866.5,
-      "change_pct": -0.51,
-      "ema10": 859.06,
-      "ema20": 836.75,
-      "ema50": 791.46,
-      "sma200": 769.84,
-      "rel_vol": 0.67,
-      "dist_52w_pct": -12.48,
-      "rs_vs_nifty": 12.77,
+      "close": 854.0,
+      "change_pct": -1.44,
+      "ema10": 858.14,
+      "ema20": 838.39,
+      "ema50": 793.91,
+      "sma200": 769.55,
+      "rel_vol": 0.69,
+      "dist_52w_pct": -13.74,
+      "rs_vs_nifty": 12.66,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup"
@@ -1030,84 +1023,82 @@
     },
     {
       "symbol": "HDFCLIFE",
-      "close": 576.95,
-      "change_pct": -0.99,
-      "ema10": 582.6,
-      "ema20": 578.76,
-      "ema50": 565.64,
-      "sma200": 581.1,
-      "rel_vol": 1.08,
-      "dist_52w_pct": -25.98,
-      "rs_vs_nifty": -0.98,
-      "setups": []
-    },
-    {
-      "symbol": "HINDALCO",
-      "close": 928.25,
-      "change_pct": 0.38,
-      "ema10": 920.49,
-      "ema20": 920.16,
-      "ema50": 929.88,
-      "sma200": 975.11,
-      "rel_vol": 0.77,
-      "dist_52w_pct": -20.66,
-      "rs_vs_nifty": -16.91,
+      "close": 580.75,
+      "change_pct": 0.66,
+      "ema10": 582.26,
+      "ema20": 578.95,
+      "ema50": 566.23,
+      "sma200": 580.5,
+      "rel_vol": 0.8,
+      "dist_52w_pct": -25.49,
+      "rs_vs_nifty": -0.02,
       "setups": [
         "Tight Setup"
       ]
     },
     {
+      "symbol": "HINDALCO",
+      "close": 910.4,
+      "change_pct": -1.92,
+      "ema10": 918.66,
+      "ema20": 919.23,
+      "ema50": 929.12,
+      "sma200": 975.15,
+      "rel_vol": 0.47,
+      "dist_52w_pct": -22.18,
+      "rs_vs_nifty": -18.59,
+      "setups": []
+    },
+    {
       "symbol": "HINDUNILVR",
-      "close": 2233.6,
-      "change_pct": -0.87,
-      "ema10": 2180.59,
-      "ema20": 2116.1,
-      "ema50": 2028.11,
-      "sma200": 2074.99,
-      "rel_vol": 1.24,
-      "dist_52w_pct": -8.14,
-      "rs_vs_nifty": 5.85,
+      "close": 2220.0,
+      "change_pct": -0.61,
+      "ema10": 2187.76,
+      "ema20": 2125.99,
+      "ema50": 2035.63,
+      "sma200": 2074.72,
+      "rel_vol": 1.18,
+      "dist_52w_pct": -8.7,
+      "rs_vs_nifty": 4.37,
       "setups": []
     },
     {
       "symbol": "HINDZINC",
-      "close": 556.0,
-      "change_pct": 1.4,
-      "ema10": 545.78,
-      "ema20": 543.32,
-      "ema50": 546.46,
-      "sma200": 564.95,
-      "rel_vol": 0.58,
-      "dist_52w_pct": -22.76,
-      "rs_vs_nifty": -14.81,
-      "setups": [
-        "Tight Setup"
-      ]
+      "close": 541.0,
+      "change_pct": -2.7,
+      "ema10": 544.91,
+      "ema20": 543.1,
+      "ema50": 546.24,
+      "sma200": 564.73,
+      "rel_vol": 0.7,
+      "dist_52w_pct": -24.85,
+      "rs_vs_nifty": -17.97,
+      "setups": []
     },
     {
       "symbol": "HYUNDAI",
-      "close": 1942.2,
-      "change_pct": 0.11,
-      "ema10": 1978.23,
-      "ema20": 2010.05,
-      "ema50": 2032.36,
-      "sma200": 1994.9,
-      "rel_vol": 0.79,
-      "dist_52w_pct": -17.16,
-      "rs_vs_nifty": -21.3,
+      "close": 1959.5,
+      "change_pct": 0.89,
+      "ema10": 1974.83,
+      "ema20": 2005.23,
+      "ema50": 2029.5,
+      "sma200": 1993.97,
+      "rel_vol": 0.36,
+      "dist_52w_pct": -16.42,
+      "rs_vs_nifty": -20.55,
       "setups": []
     },
     {
       "symbol": "ICICIBANK",
-      "close": 1665.3,
-      "change_pct": -0.07,
-      "ema10": 1646.39,
-      "ema20": 1610.91,
-      "ema50": 1526.48,
-      "sma200": 1374.52,
-      "rel_vol": 0.89,
-      "dist_52w_pct": -1.18,
-      "rs_vs_nifty": 7.47,
+      "close": 1660.0,
+      "change_pct": -0.32,
+      "ema10": 1648.86,
+      "ema20": 1615.59,
+      "ema50": 1531.72,
+      "sma200": 1375.82,
+      "rel_vol": 0.8,
+      "dist_52w_pct": -1.49,
+      "rs_vs_nifty": 9.8,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup",
@@ -1116,15 +1107,15 @@
     },
     {
       "symbol": "INDHOTEL",
-      "close": 920.9,
-      "change_pct": 1.81,
-      "ema10": 905.88,
-      "ema20": 891.01,
-      "ema50": 841.94,
-      "sma200": 717.43,
-      "rel_vol": 1.14,
-      "dist_52w_pct": -1.41,
-      "rs_vs_nifty": 19.4,
+      "close": 903.85,
+      "change_pct": -1.85,
+      "ema10": 905.51,
+      "ema20": 892.23,
+      "ema50": 844.37,
+      "sma200": 718.51,
+      "rel_vol": 0.68,
+      "dist_52w_pct": -3.24,
+      "rs_vs_nifty": 16.72,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -1132,624 +1123,15 @@
     },
     {
       "symbol": "INDIGO",
-      "close": 5655.0,
-      "change_pct": -0.35,
-      "ema10": 5595.46,
-      "ema20": 5515.13,
-      "ema50": 5305.8,
-      "sma200": 4884.55,
-      "rel_vol": 0.65,
-      "dist_52w_pct": -1.91,
-      "rs_vs_nifty": 3.89,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "INFY",
-      "close": 1252.8,
-      "change_pct": 1.94,
-      "ema10": 1192.03,
-      "ema20": 1167.63,
-      "ema50": 1130.5,
-      "sma200": 1126.23,
-      "rel_vol": 0.96,
-      "dist_52w_pct": -24.23,
-      "rs_vs_nifty": 8.65,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
-      "symbol": "IOC",
-      "close": 148.76,
-      "change_pct": 0.72,
-      "ema10": 145.39,
-      "ema20": 144.04,
-      "ema50": 140.65,
-      "sma200": 141.76,
-      "rel_vol": 0.72,
-      "dist_52w_pct": -19.57,
-      "rs_vs_nifty": 0.88,
-      "setups": []
-    },
-    {
-      "symbol": "IRFC",
-      "close": 79.6,
-      "change_pct": -0.44,
-      "ema10": 80.51,
-      "ema20": 80.66,
-      "ema50": 80.44,
-      "sma200": 89.18,
-      "rel_vol": 0.55,
-      "dist_52w_pct": -40.46,
-      "rs_vs_nifty": -11.83,
-      "setups": []
-    },
-    {
-      "symbol": "ITC",
-      "close": 300.5,
-      "change_pct": -0.43,
-      "ema10": 301.98,
-      "ema20": 297.4,
-      "ema50": 286.11,
-      "sma200": 285.25,
-      "rel_vol": 0.54,
-      "dist_52w_pct": -23.04,
-      "rs_vs_nifty": 4.86,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "JINDALSTEL",
-      "close": 1148.5,
-      "change_pct": -0.3,
-      "ema10": 1131.33,
-      "ema20": 1126.07,
-      "ema50": 1114.9,
-      "sma200": 1139.98,
+      "close": 5664.0,
+      "change_pct": 0.16,
+      "ema10": 5607.92,
+      "ema20": 5529.31,
+      "ema50": 5319.84,
+      "sma200": 4888.17,
       "rel_vol": 0.53,
-      "dist_52w_pct": -11.92,
-      "rs_vs_nifty": -9.13,
-      "setups": []
-    },
-    {
-      "symbol": "JIOFIN",
-      "close": 215.7,
-      "change_pct": 0.65,
-      "ema10": 218.76,
-      "ema20": 220.26,
-      "ema50": 222.22,
-      "sma200": 235.14,
-      "rel_vol": 1.03,
-      "dist_52w_pct": -29.34,
-      "rs_vs_nifty": -17.16,
-      "setups": []
-    },
-    {
-      "symbol": "JSWSTEEL",
-      "close": 1358.6,
-      "change_pct": 0.39,
-      "ema10": 1334.84,
-      "ema20": 1325.03,
-      "ema50": 1302.09,
-      "sma200": 1257.98,
-      "rel_vol": 1.09,
-      "dist_52w_pct": -0.83,
-      "rs_vs_nifty": -4.84,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "KOTAKBANK",
-      "close": 518.7,
-      "change_pct": -0.02,
-      "ema10": 516.12,
-      "ema20": 505.18,
-      "ema50": 476.11,
-      "sma200": 410.43,
-      "rel_vol": 0.89,
-      "dist_52w_pct": -3.42,
-      "rs_vs_nifty": 13.7,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "LODHA",
-      "close": 1187.5,
-      "change_pct": -0.88,
-      "ema10": 1219.62,
-      "ema20": 1206.42,
-      "ema50": 1168.98,
-      "sma200": 1040.28,
-      "rel_vol": 0.45,
-      "dist_52w_pct": -11.4,
-      "rs_vs_nifty": -10.23,
-      "setups": []
-    },
-    {
-      "symbol": "LT",
-      "close": 4137.5,
-      "change_pct": -0.54,
-      "ema10": 4138.17,
-      "ema20": 4108.26,
-      "ema50": 4016.12,
-      "sma200": 3941.02,
-      "rel_vol": 1.23,
-      "dist_52w_pct": -5.9,
-      "rs_vs_nifty": -5.72,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "LTM",
-      "close": 4570.0,
-      "change_pct": 0.51,
-      "ema10": 4387.22,
-      "ema20": 4321.42,
-      "ema50": 4263.11,
-      "sma200": 4224.11,
-      "rel_vol": 1.06,
-      "dist_52w_pct": -27.55,
-      "rs_vs_nifty": -5.84,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
-      "symbol": "M&M",
-      "close": 3366.0,
-      "change_pct": -1.09,
-      "ema10": 3401.29,
-      "ema20": 3361.2,
-      "ema50": 3240.13,
-      "sma200": 3158.25,
-      "rel_vol": 0.78,
-      "dist_52w_pct": -11.42,
-      "rs_vs_nifty": -2.67,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "MARUTI",
-      "close": 13500.0,
-      "change_pct": -0.92,
-      "ema10": 13576.64,
-      "ema20": 13349.84,
-      "ema50": 12888.63,
-      "sma200": 13102.26,
-      "rel_vol": 0.48,
-      "dist_52w_pct": -21.5,
-      "rs_vs_nifty": -3.39,
-      "setups": [
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "MAXHEALTH",
-      "close": 1079.5,
-      "change_pct": 0.68,
-      "ema10": 1069.94,
-      "ema20": 1040.55,
-      "ema50": 998.34,
-      "sma200": 1013.67,
-      "rel_vol": 0.4,
-      "dist_52w_pct": -7.57,
-      "rs_vs_nifty": -0.36,
-      "setups": []
-    },
-    {
-      "symbol": "MAZDOCK",
-      "close": 1942.5,
-      "change_pct": -0.28,
-      "ema10": 1919.25,
-      "ema20": 1902.45,
-      "ema50": 1968.4,
-      "sma200": 2302.24,
-      "rel_vol": 1.65,
-      "dist_52w_pct": -30.55,
-      "rs_vs_nifty": -29.81,
-      "setups": []
-    },
-    {
-      "symbol": "MOTHERSON",
-      "close": 169.8,
-      "change_pct": 2.91,
-      "ema10": 166.48,
-      "ema20": 165.28,
-      "ema50": 162.77,
-      "sma200": 145.51,
-      "rel_vol": 1.21,
-      "dist_52w_pct": -2.0,
-      "rs_vs_nifty": -4.37,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "close": 2619.6,
-      "change_pct": -0.02,
-      "ema10": 2572.65,
-      "ema20": 2593.01,
-      "ema50": 2653.61,
-      "sma200": 3032.87,
-      "rel_vol": 0.83,
-      "dist_52w_pct": -36.34,
-      "rs_vs_nifty": -18.23,
-      "setups": []
-    },
-    {
-      "symbol": "NESTLEIND",
-      "close": 1297.0,
-      "change_pct": -0.69,
-      "ema10": 1302.01,
-      "ema20": 1296.61,
-      "ema50": 1304.64,
-      "sma200": 1355.88,
-      "rel_vol": 0.93,
-      "dist_52w_pct": -16.48,
-      "rs_vs_nifty": -16.41,
-      "setups": []
-    },
-    {
-      "symbol": "NTPC",
-      "close": 317.8,
-      "change_pct": -1.46,
-      "ema10": 323.13,
-      "ema20": 321.97,
-      "ema50": 320.85,
-      "sma200": 346.31,
-      "rel_vol": 1.14,
-      "dist_52w_pct": -21.74,
-      "rs_vs_nifty": -12.55,
-      "setups": []
-    },
-    {
-      "symbol": "ONGC",
-      "close": 221.59,
-      "change_pct": -1.52,
-      "ema10": 223.38,
-      "ema20": 223.25,
-      "ema50": 223.46,
-      "sma200": 242.95,
-      "rel_vol": 1.45,
-      "dist_52w_pct": -25.08,
-      "rs_vs_nifty": -11.02,
-      "setups": []
-    },
-    {
-      "symbol": "PFC",
-      "close": 320.55,
-      "change_pct": -0.17,
-      "ema10": 324.67,
-      "ema20": 325.95,
-      "ema50": 330.84,
-      "sma200": 380.02,
-      "rel_vol": 0.85,
-      "dist_52w_pct": -31.94,
-      "rs_vs_nifty": -17.27,
-      "setups": []
-    },
-    {
-      "symbol": "PIDILITIND",
-      "close": 1560.0,
-      "change_pct": -0.73,
-      "ema10": 1572.29,
-      "ema20": 1566.48,
-      "ema50": 1552.65,
-      "sma200": 1507.42,
-      "rel_vol": 0.89,
-      "dist_52w_pct": -8.64,
-      "rs_vs_nifty": -10.14,
-      "setups": []
-    },
-    {
-      "symbol": "PNB",
-      "close": 153.52,
-      "change_pct": 2.28,
-      "ema10": 149.69,
-      "ema20": 145.81,
-      "ema50": 135.32,
-      "sma200": 115.39,
-      "rel_vol": 0.87,
-      "dist_52w_pct": -1.9,
-      "rs_vs_nifty": 23.62,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "POWERGRID",
-      "close": 269.0,
-      "change_pct": 2.44,
-      "ema10": 266.05,
-      "ema20": 264.5,
-      "ema50": 262.04,
-      "sma200": 278.22,
-      "rel_vol": 1.19,
-      "dist_52w_pct": -15.87,
-      "rs_vs_nifty": -7.06,
-      "setups": [
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "RECLTD",
-      "close": 291.0,
-      "change_pct": -1.27,
-      "ema10": 295.55,
-      "ema20": 296.33,
-      "ema50": 300.05,
-      "sma200": 325.91,
-      "rel_vol": 0.71,
-      "dist_52w_pct": -22.78,
-      "rs_vs_nifty": -16.11,
-      "setups": []
-    },
-    {
-      "symbol": "RELIANCE",
-      "close": 1324.9,
-      "change_pct": -0.17,
-      "ema10": 1343.86,
-      "ema20": 1337.41,
-      "ema50": 1304.78,
-      "sma200": 1315.72,
-      "rel_vol": 1.43,
-      "dist_52w_pct": -17.42,
-      "rs_vs_nifty": -8.01,
-      "setups": []
-    },
-    {
-      "symbol": "SBILIFE",
-      "close": 1817.4,
-      "change_pct": -0.2,
-      "ema10": 1830.36,
-      "ema20": 1813.46,
-      "ema50": 1777.03,
-      "sma200": 1818.18,
-      "rel_vol": 1.23,
-      "dist_52w_pct": -14.64,
-      "rs_vs_nifty": -4.25,
-      "setups": []
-    },
-    {
-      "symbol": "SBIN",
-      "close": 1132.5,
-      "change_pct": 0.85,
-      "ema10": 1127.5,
-      "ema20": 1109.1,
-      "ema50": 1063.88,
-      "sma200": 1037.22,
-      "rel_vol": 0.64,
-      "dist_52w_pct": -6.62,
-      "rs_vs_nifty": 3.4,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "SHREECEM",
-      "close": 23870.0,
-      "change_pct": -0.65,
-      "ema10": 24515.53,
-      "ema20": 24576.69,
-      "ema50": 24195.81,
-      "sma200": 24536.6,
-      "rel_vol": 0.8,
-      "dist_52w_pct": -14.8,
-      "rs_vs_nifty": -7.02,
-      "setups": []
-    },
-    {
-      "symbol": "SHRIRAMFIN",
-      "close": 914.5,
-      "change_pct": 0.07,
-      "ema10": 923.21,
-      "ema20": 931.77,
-      "ema50": 945.63,
-      "sma200": 985.45,
-      "rel_vol": 0.78,
-      "dist_52w_pct": -20.11,
-      "rs_vs_nifty": -20.3,
-      "setups": []
-    },
-    {
-      "symbol": "SIEMENS",
-      "close": 3680.0,
-      "change_pct": -0.44,
-      "ema10": 3674.93,
-      "ema20": 3642.87,
-      "ema50": 3642.08,
-      "sma200": 3609.04,
-      "rel_vol": 0.56,
-      "dist_52w_pct": -11.31,
-      "rs_vs_nifty": -15.48,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "SOLARINDS",
-      "close": 20200.0,
-      "change_pct": -0.25,
-      "ema10": 19888.46,
-      "ema20": 19599.7,
-      "ema50": 19447.99,
-      "sma200": 17695.14,
-      "rel_vol": 0.96,
-      "dist_52w_pct": -11.01,
-      "rs_vs_nifty": -17.16,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "close": 1937.1,
-      "change_pct": 0.89,
-      "ema10": 1909.25,
-      "ema20": 1890.85,
-      "ema50": 1863.36,
-      "sma200": 1833.05,
-      "rel_vol": 0.83,
-      "dist_52w_pct": -5.36,
-      "rs_vs_nifty": -6.96,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
-    },
-    {
-      "symbol": "TATACAP",
-      "close": 340.45,
-      "change_pct": 0.75,
-      "ema10": 340.3,
-      "ema20": 340.51,
-      "ema50": 339.53,
-      "sma200": 337.2,
-      "rel_vol": 0.78,
-      "dist_52w_pct": -12.75,
-      "rs_vs_nifty": -17.16,
-      "setups": []
-    },
-    {
-      "symbol": "TATACONSUM",
-      "close": 1145.5,
-      "change_pct": -0.81,
-      "ema10": 1135.64,
-      "ema20": 1119.88,
-      "ema50": 1080.3,
-      "sma200": 1085.42,
-      "rel_vol": 0.94,
-      "dist_52w_pct": -9.94,
-      "rs_vs_nifty": 3.67,
-      "setups": []
-    },
-    {
-      "symbol": "TATAPOWER",
-      "close": 324.75,
-      "change_pct": -0.9,
-      "ema10": 327.76,
-      "ema20": 332.6,
-      "ema50": 343.36,
-      "sma200": 378.49,
-      "rel_vol": 0.72,
-      "dist_52w_pct": -29.71,
-      "rs_vs_nifty": -20.38,
-      "setups": []
-    },
-    {
-      "symbol": "TATASTEEL",
-      "close": 163.75,
-      "change_pct": -1.12,
-      "ema10": 164.79,
-      "ema20": 168.16,
-      "ema50": 173.81,
-      "sma200": 189.71,
-      "rel_vol": 0.54,
-      "dist_52w_pct": -25.52,
-      "rs_vs_nifty": -20.96,
-      "setups": []
-    },
-    {
-      "symbol": "TCS",
-      "close": 2693.0,
-      "change_pct": 0.97,
-      "ema10": 2595.42,
-      "ema20": 2541.91,
-      "ema50": 2443.26,
-      "sma200": 2328.46,
-      "rel_vol": 1.44,
-      "dist_52w_pct": -17.64,
-      "rs_vs_nifty": 10.08,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
-      "symbol": "TECHM",
-      "close": 962.25,
-      "change_pct": 0.4,
-      "ema10": 931.87,
-      "ema20": 914.36,
-      "ema50": 875.33,
-      "sma200": 759.62,
-      "rel_vol": 1.69,
-      "dist_52w_pct": -1.08,
-      "rs_vs_nifty": 14.88,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Near 52W High"
-      ]
-    },
-    {
-      "symbol": "TITAN",
-      "close": 4765.8,
-      "change_pct": -1.3,
-      "ema10": 4703.25,
-      "ema20": 4694.78,
-      "ema50": 4687.52,
-      "sma200": 4518.34,
-      "rel_vol": 1.35,
-      "dist_52w_pct": -8.11,
-      "rs_vs_nifty": -13.77,
-      "setups": [
-        "Stage 2 Uptrend"
-      ]
-    },
-    {
-      "symbol": "TMCV",
-      "close": 421.6,
-      "change_pct": 0.49,
-      "ema10": 426.0,
-      "ema20": 427.79,
-      "ema50": 428.21,
-      "sma200": 425.95,
-      "rel_vol": 0.72,
-      "dist_52w_pct": -16.24,
-      "rs_vs_nifty": -17.46,
-      "setups": []
-    },
-    {
-      "symbol": "TMPV",
-      "close": 260.75,
-      "change_pct": -0.53,
-      "ema10": 262.21,
-      "ema20": 265.5,
-      "ema50": 276.57,
-      "sma200": 324.26,
-      "rel_vol": 0.82,
-      "dist_52w_pct": -35.56,
-      "rs_vs_nifty": -24.25,
-      "setups": []
-    },
-    {
-      "symbol": "TORNTPHARM",
-      "close": 5030.0,
-      "change_pct": 2.13,
-      "ema10": 4981.45,
-      "ema20": 4909.7,
-      "ema50": 4826.98,
-      "sma200": 4616.14,
-      "rel_vol": 0.74,
-      "dist_52w_pct": -4.19,
-      "rs_vs_nifty": -6.82,
+      "dist_52w_pct": -1.75,
+      "rs_vs_nifty": 4.46,
       "setups": [
         "Stage 2 Uptrend",
         "Tight Setup",
@@ -1757,57 +1139,660 @@
       ]
     },
     {
-      "symbol": "TRENT",
-      "close": 3295.0,
-      "change_pct": -0.21,
-      "ema10": 3315.87,
-      "ema20": 3257.3,
-      "ema50": 3112.59,
-      "sma200": 2857.49,
-      "rel_vol": 0.56,
-      "dist_52w_pct": -23.94,
-      "rs_vs_nifty": 7.89,
+      "symbol": "INFY",
+      "close": 1228.0,
+      "change_pct": -1.98,
+      "ema10": 1198.57,
+      "ema20": 1173.38,
+      "ema50": 1134.32,
+      "sma200": 1125.84,
+      "rel_vol": 0.78,
+      "dist_52w_pct": -25.73,
+      "rs_vs_nifty": 7.27,
       "setups": [
         "Stage 2 Uptrend"
       ]
     },
     {
+      "symbol": "IOC",
+      "close": 145.87,
+      "change_pct": -1.94,
+      "ema10": 145.48,
+      "ema20": 144.21,
+      "ema50": 140.86,
+      "sma200": 141.63,
+      "rel_vol": 0.84,
+      "dist_52w_pct": -21.13,
+      "rs_vs_nifty": -0.24,
+      "setups": []
+    },
+    {
+      "symbol": "IRFC",
+      "close": 79.55,
+      "change_pct": -0.06,
+      "ema10": 80.34,
+      "ema20": 80.55,
+      "ema50": 80.41,
+      "sma200": 89.03,
+      "rel_vol": 1.01,
+      "dist_52w_pct": -40.5,
+      "rs_vs_nifty": -10.34,
+      "setups": []
+    },
+    {
+      "symbol": "ITC",
+      "close": 301.1,
+      "change_pct": 0.2,
+      "ema10": 301.82,
+      "ema20": 297.75,
+      "ema50": 286.7,
+      "sma200": 285.2,
+      "rel_vol": 0.42,
+      "dist_52w_pct": -22.89,
+      "rs_vs_nifty": 5.45,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "close": 1122.3,
+      "change_pct": -2.28,
+      "ema10": 1129.69,
+      "ema20": 1125.71,
+      "ema50": 1115.19,
+      "sma200": 1139.54,
+      "rel_vol": 1.56,
+      "dist_52w_pct": -13.93,
+      "rs_vs_nifty": -10.05,
+      "setups": []
+    },
+    {
+      "symbol": "JIOFIN",
+      "close": 212.65,
+      "change_pct": -1.41,
+      "ema10": 217.65,
+      "ema20": 219.54,
+      "ema50": 221.84,
+      "sma200": 234.89,
+      "rel_vol": 0.7,
+      "dist_52w_pct": -30.34,
+      "rs_vs_nifty": -17.61,
+      "setups": []
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "close": 1315.0,
+      "change_pct": -3.21,
+      "ema10": 1331.23,
+      "ema20": 1324.07,
+      "ema50": 1302.59,
+      "sma200": 1258.35,
+      "rel_vol": 0.59,
+      "dist_52w_pct": -4.01,
+      "rs_vs_nifty": -7.45,
+      "setups": [
+        "Near 52W High"
+      ]
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "close": 510.0,
+      "change_pct": -1.68,
+      "ema10": 515.01,
+      "ema20": 505.64,
+      "ema50": 477.44,
+      "sma200": 410.85,
+      "rel_vol": 0.86,
+      "dist_52w_pct": -5.04,
+      "rs_vs_nifty": 12.83,
+      "setups": [
+        "Stage 2 Uptrend"
+      ]
+    },
+    {
+      "symbol": "LODHA",
+      "close": 1173.9,
+      "change_pct": -1.15,
+      "ema10": 1211.31,
+      "ema20": 1203.32,
+      "ema50": 1169.18,
+      "sma200": 1040.68,
+      "rel_vol": 0.6,
+      "dist_52w_pct": -12.41,
+      "rs_vs_nifty": -11.96,
+      "setups": []
+    },
+    {
+      "symbol": "LT",
+      "close": 4113.0,
+      "change_pct": -0.59,
+      "ema10": 4133.6,
+      "ema20": 4108.71,
+      "ema50": 4019.92,
+      "sma200": 3940.78,
+      "rel_vol": 0.63,
+      "dist_52w_pct": -6.46,
+      "rs_vs_nifty": -4.59,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "LTM",
+      "close": 4480.0,
+      "change_pct": -1.97,
+      "ema10": 4404.09,
+      "ema20": 4336.52,
+      "ema50": 4271.62,
+      "sma200": 4221.41,
+      "rel_vol": 1.33,
+      "dist_52w_pct": -28.97,
+      "rs_vs_nifty": -7.1,
+      "setups": [
+        "Stage 2 Uptrend"
+      ]
+    },
+    {
+      "symbol": "M&M",
+      "close": 3406.0,
+      "change_pct": 1.19,
+      "ema10": 3402.15,
+      "ema20": 3365.47,
+      "ema50": 3246.63,
+      "sma200": 3157.92,
+      "rel_vol": 0.56,
+      "dist_52w_pct": -10.37,
+      "rs_vs_nifty": -1.03,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "MARUTI",
+      "close": 13659.0,
+      "change_pct": 1.18,
+      "ema10": 13591.61,
+      "ema20": 13379.28,
+      "ema50": 12918.84,
+      "sma200": 13096.04,
+      "rel_vol": 0.64,
+      "dist_52w_pct": -20.57,
+      "rs_vs_nifty": -0.77,
+      "setups": [
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "close": 1064.0,
+      "change_pct": -1.44,
+      "ema10": 1068.86,
+      "ema20": 1042.79,
+      "ema50": 1000.92,
+      "sma200": 1013.62,
+      "rel_vol": 0.16,
+      "dist_52w_pct": -8.9,
+      "rs_vs_nifty": -1.67,
+      "setups": []
+    },
+    {
+      "symbol": "MAZDOCK",
+      "close": 1913.5,
+      "change_pct": -1.49,
+      "ema10": 1918.2,
+      "ema20": 1903.5,
+      "ema50": 1966.25,
+      "sma200": 2300.07,
+      "rel_vol": 1.64,
+      "dist_52w_pct": -31.58,
+      "rs_vs_nifty": -31.01,
+      "setups": []
+    },
+    {
+      "symbol": "MOTHERSON",
+      "close": 165.0,
+      "change_pct": -2.83,
+      "ema10": 166.21,
+      "ema20": 165.25,
+      "ema50": 162.85,
+      "sma200": 145.67,
+      "rel_vol": 2.37,
+      "dist_52w_pct": -5.44,
+      "rs_vs_nifty": -8.12,
+      "setups": []
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "close": 2567.3,
+      "change_pct": -2.0,
+      "ema10": 2571.68,
+      "ema20": 2590.56,
+      "ema50": 2650.23,
+      "sma200": 3028.36,
+      "rel_vol": 0.73,
+      "dist_52w_pct": -37.61,
+      "rs_vs_nifty": -20.28,
+      "setups": []
+    },
+    {
+      "symbol": "NESTLEIND",
+      "close": 1282.8,
+      "change_pct": -1.09,
+      "ema10": 1298.52,
+      "ema20": 1295.3,
+      "ema50": 1303.78,
+      "sma200": 1355.87,
+      "rel_vol": 0.52,
+      "dist_52w_pct": -17.4,
+      "rs_vs_nifty": -17.22,
+      "setups": []
+    },
+    {
+      "symbol": "NTPC",
+      "close": 313.55,
+      "change_pct": -1.34,
+      "ema10": 321.38,
+      "ema20": 321.16,
+      "ema50": 320.56,
+      "sma200": 346.07,
+      "rel_vol": 0.8,
+      "dist_52w_pct": -22.79,
+      "rs_vs_nifty": -13.13,
+      "setups": []
+    },
+    {
+      "symbol": "ONGC",
+      "close": 221.4,
+      "change_pct": -0.09,
+      "ema10": 223.02,
+      "ema20": 223.08,
+      "ema50": 223.38,
+      "sma200": 242.78,
+      "rel_vol": 0.98,
+      "dist_52w_pct": -25.14,
+      "rs_vs_nifty": -11.7,
+      "setups": []
+    },
+    {
+      "symbol": "PFC",
+      "close": 319.05,
+      "change_pct": -0.47,
+      "ema10": 323.64,
+      "ema20": 325.29,
+      "ema50": 330.38,
+      "sma200": 379.65,
+      "rel_vol": 0.64,
+      "dist_52w_pct": -32.25,
+      "rs_vs_nifty": -18.05,
+      "setups": []
+    },
+    {
+      "symbol": "PIDILITIND",
+      "close": 1599.8,
+      "change_pct": 2.55,
+      "ema10": 1577.29,
+      "ema20": 1569.65,
+      "ema50": 1554.5,
+      "sma200": 1508.03,
+      "rel_vol": 2.02,
+      "dist_52w_pct": -6.31,
+      "rs_vs_nifty": -8.39,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Volume Breakout"
+      ]
+    },
+    {
+      "symbol": "PNB",
+      "close": 151.18,
+      "change_pct": -1.52,
+      "ema10": 149.96,
+      "ema20": 146.32,
+      "ema50": 135.94,
+      "sma200": 115.56,
+      "rel_vol": 0.76,
+      "dist_52w_pct": -3.39,
+      "rs_vs_nifty": 21.51,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Near 52W High"
+      ]
+    },
+    {
+      "symbol": "POWERGRID",
+      "close": 263.9,
+      "change_pct": -1.9,
+      "ema10": 265.66,
+      "ema20": 264.44,
+      "ema50": 262.12,
+      "sma200": 278.06,
+      "rel_vol": 1.7,
+      "dist_52w_pct": -17.46,
+      "rs_vs_nifty": -8.36,
+      "setups": []
+    },
+    {
+      "symbol": "RECLTD",
+      "close": 290.75,
+      "change_pct": -0.09,
+      "ema10": 294.68,
+      "ema20": 295.79,
+      "ema50": 299.69,
+      "sma200": 325.66,
+      "rel_vol": 0.7,
+      "dist_52w_pct": -22.84,
+      "rs_vs_nifty": -16.25,
+      "setups": []
+    },
+    {
+      "symbol": "RELIANCE",
+      "close": 1278.8,
+      "change_pct": -3.48,
+      "ema10": 1332.03,
+      "ema20": 1331.83,
+      "ema50": 1303.76,
+      "sma200": 1314.96,
+      "rel_vol": 1.25,
+      "dist_52w_pct": -20.29,
+      "rs_vs_nifty": -10.06,
+      "setups": []
+    },
+    {
+      "symbol": "SBILIFE",
+      "close": 1789.5,
+      "change_pct": -1.54,
+      "ema10": 1822.93,
+      "ema20": 1811.17,
+      "ema50": 1777.52,
+      "sma200": 1816.93,
+      "rel_vol": 0.67,
+      "dist_52w_pct": -15.95,
+      "rs_vs_nifty": -3.34,
+      "setups": []
+    },
+    {
+      "symbol": "SBIN",
+      "close": 1130.5,
+      "change_pct": -0.18,
+      "ema10": 1128.05,
+      "ema20": 1111.14,
+      "ema50": 1066.49,
+      "sma200": 1036.94,
+      "rel_vol": 0.82,
+      "dist_52w_pct": -6.79,
+      "rs_vs_nifty": 3.33,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "SHREECEM",
+      "close": 23845.0,
+      "change_pct": -0.1,
+      "ema10": 24393.61,
+      "ema20": 24507.0,
+      "ema50": 24182.04,
+      "sma200": 24524.59,
+      "rel_vol": 0.31,
+      "dist_52w_pct": -14.89,
+      "rs_vs_nifty": -5.86,
+      "setups": []
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "close": 900.0,
+      "change_pct": -1.59,
+      "ema10": 918.99,
+      "ema20": 928.74,
+      "ema50": 943.84,
+      "sma200": 984.59,
+      "rel_vol": 0.59,
+      "dist_52w_pct": -21.38,
+      "rs_vs_nifty": -20.67,
+      "setups": []
+    },
+    {
+      "symbol": "SIEMENS",
+      "close": 3670.0,
+      "change_pct": -0.27,
+      "ema10": 3674.03,
+      "ema20": 3645.46,
+      "ema50": 3643.18,
+      "sma200": 3611.39,
+      "rel_vol": 1.34,
+      "dist_52w_pct": -11.55,
+      "rs_vs_nifty": -15.94,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "SOLARINDS",
+      "close": 20105.0,
+      "change_pct": -0.47,
+      "ema10": 19927.83,
+      "ema20": 19647.82,
+      "ema50": 19473.75,
+      "sma200": 17730.15,
+      "rel_vol": 1.1,
+      "dist_52w_pct": -11.43,
+      "rs_vs_nifty": -19.28,
+      "setups": [
+        "Stage 2 Uptrend"
+      ]
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "close": 1918.0,
+      "change_pct": -0.99,
+      "ema10": 1910.84,
+      "ema20": 1893.43,
+      "ema50": 1865.5,
+      "sma200": 1834.16,
+      "rel_vol": 0.97,
+      "dist_52w_pct": -6.3,
+      "rs_vs_nifty": -7.12,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "TATACAP",
+      "close": 339.2,
+      "change_pct": -0.37,
+      "ema10": 340.1,
+      "ema20": 340.38,
+      "ema50": 339.52,
+      "sma200": 337.11,
+      "rel_vol": 0.81,
+      "dist_52w_pct": -13.07,
+      "rs_vs_nifty": -16.66,
+      "setups": []
+    },
+    {
+      "symbol": "TATACONSUM",
+      "close": 1132.0,
+      "change_pct": -1.18,
+      "ema10": 1134.98,
+      "ema20": 1121.03,
+      "ema50": 1082.33,
+      "sma200": 1085.43,
+      "rel_vol": 0.61,
+      "dist_52w_pct": -11.0,
+      "rs_vs_nifty": 2.81,
+      "setups": []
+    },
+    {
+      "symbol": "TATAPOWER",
+      "close": 325.75,
+      "change_pct": 0.31,
+      "ema10": 327.4,
+      "ema20": 331.95,
+      "ema50": 342.67,
+      "sma200": 378.22,
+      "rel_vol": 0.39,
+      "dist_52w_pct": -29.5,
+      "rs_vs_nifty": -19.71,
+      "setups": []
+    },
+    {
+      "symbol": "TATASTEEL",
+      "close": 162.16,
+      "change_pct": -0.97,
+      "ema10": 164.31,
+      "ema20": 167.59,
+      "ema50": 173.36,
+      "sma200": 189.52,
+      "rel_vol": 0.56,
+      "dist_52w_pct": -26.25,
+      "rs_vs_nifty": -20.76,
+      "setups": []
+    },
+    {
+      "symbol": "TCS",
+      "close": 2670.1,
+      "change_pct": -0.85,
+      "ema10": 2609.0,
+      "ema20": 2554.11,
+      "ema50": 2452.16,
+      "sma200": 2328.6,
+      "rel_vol": 0.87,
+      "dist_52w_pct": -18.34,
+      "rs_vs_nifty": 10.19,
+      "setups": [
+        "Stage 2 Uptrend"
+      ]
+    },
+    {
+      "symbol": "TECHM",
+      "close": 947.8,
+      "change_pct": -1.5,
+      "ema10": 934.76,
+      "ema20": 917.54,
+      "ema50": 878.17,
+      "sma200": 760.7,
+      "rel_vol": 1.24,
+      "dist_52w_pct": -2.57,
+      "rs_vs_nifty": 13.78,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Near 52W High"
+      ]
+    },
+    {
+      "symbol": "TITAN",
+      "close": 4813.7,
+      "change_pct": 1.01,
+      "ema10": 4723.33,
+      "ema20": 4706.11,
+      "ema50": 4692.47,
+      "sma200": 4521.58,
+      "rel_vol": 0.94,
+      "dist_52w_pct": -7.19,
+      "rs_vs_nifty": -12.29,
+      "setups": [
+        "Stage 2 Uptrend"
+      ]
+    },
+    {
+      "symbol": "TMCV",
+      "close": 416.6,
+      "change_pct": -1.19,
+      "ema10": 424.29,
+      "ema20": 426.73,
+      "ema50": 427.76,
+      "sma200": 425.66,
+      "rel_vol": 0.77,
+      "dist_52w_pct": -17.23,
+      "rs_vs_nifty": -17.47,
+      "setups": []
+    },
+    {
+      "symbol": "TMPV",
+      "close": 258.0,
+      "change_pct": -1.05,
+      "ema10": 261.44,
+      "ema20": 264.79,
+      "ema50": 275.84,
+      "sma200": 323.68,
+      "rel_vol": 0.95,
+      "dist_52w_pct": -36.24,
+      "rs_vs_nifty": -24.63,
+      "setups": []
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "close": 4964.0,
+      "change_pct": -1.31,
+      "ema10": 4978.28,
+      "ema20": 4914.87,
+      "ema50": 4832.36,
+      "sma200": 4619.84,
+      "rel_vol": 0.65,
+      "dist_52w_pct": -5.45,
+      "rs_vs_nifty": -8.74,
+      "setups": [
+        "Stage 2 Uptrend",
+        "Tight Setup"
+      ]
+    },
+    {
+      "symbol": "TRENT",
+      "close": 3245.7,
+      "change_pct": -1.5,
+      "ema10": 3303.11,
+      "ema20": 3256.19,
+      "ema50": 3117.81,
+      "sma200": 2859.64,
+      "rel_vol": 0.86,
+      "dist_52w_pct": -25.08,
+      "rs_vs_nifty": 7.36,
+      "setups": []
+    },
+    {
       "symbol": "TVSMOTOR",
-      "close": 4404.1,
-      "change_pct": 0.61,
-      "ema10": 4423.48,
-      "ema20": 4420.61,
-      "ema50": 4320.47,
-      "sma200": 3887.95,
-      "rel_vol": 0.85,
-      "dist_52w_pct": -5.0,
-      "rs_vs_nifty": -2.6,
+      "close": 4320.0,
+      "change_pct": -1.91,
+      "ema10": 4404.67,
+      "ema20": 4411.03,
+      "ema50": 4320.45,
+      "sma200": 3890.58,
+      "rel_vol": 0.75,
+      "dist_52w_pct": -6.82,
+      "rs_vs_nifty": -4.3,
       "setups": []
     },
     {
       "symbol": "ULTRACEMCO",
-      "close": 12235.0,
-      "change_pct": -0.59,
-      "ema10": 12305.58,
-      "ema20": 12255.26,
-      "ema50": 11896.98,
-      "sma200": 11469.86,
-      "rel_vol": 0.9,
-      "dist_52w_pct": -5.8,
-      "rs_vs_nifty": 0.3,
+      "close": 12215.0,
+      "change_pct": -0.16,
+      "ema10": 12289.11,
+      "ema20": 12251.43,
+      "ema50": 11909.45,
+      "sma200": 11467.33,
+      "rel_vol": 1.04,
+      "dist_52w_pct": -5.95,
+      "rs_vs_nifty": 2.14,
       "setups": []
     },
     {
       "symbol": "UNIONBANK",
-      "close": 211.0,
-      "change_pct": -0.57,
-      "ema10": 210.75,
-      "ema20": 207.11,
-      "ema50": 196.68,
-      "sma200": 177.83,
-      "rel_vol": 1.04,
-      "dist_52w_pct": -3.97,
-      "rs_vs_nifty": 4.23,
+      "close": 213.92,
+      "change_pct": 1.38,
+      "ema10": 211.32,
+      "ema20": 207.75,
+      "ema50": 197.36,
+      "sma200": 178.01,
+      "rel_vol": 0.86,
+      "dist_52w_pct": -2.64,
+      "rs_vs_nifty": 7.94,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
@@ -1815,57 +1800,54 @@
     },
     {
       "symbol": "UNITDSPR",
-      "close": 1450.0,
-      "change_pct": -1.95,
-      "ema10": 1463.88,
-      "ema20": 1450.0,
-      "ema50": 1423.29,
-      "sma200": 1372.86,
-      "rel_vol": 1.12,
-      "dist_52w_pct": -7.25,
-      "rs_vs_nifty": -8.49,
-      "setups": [
-        "Stage 2 Uptrend",
-        "Tight Setup"
-      ]
+      "close": 1440.0,
+      "change_pct": -0.69,
+      "ema10": 1459.54,
+      "ema20": 1449.05,
+      "ema50": 1423.95,
+      "sma200": 1373.11,
+      "rel_vol": 2.77,
+      "dist_52w_pct": -7.89,
+      "rs_vs_nifty": -8.82,
+      "setups": []
     },
     {
       "symbol": "VBL",
-      "close": 433.0,
-      "change_pct": -3.11,
-      "ema10": 433.65,
-      "ema20": 430.88,
-      "ema50": 428.93,
-      "sma200": 452.63,
-      "rel_vol": 1.34,
-      "dist_52w_pct": -21.92,
-      "rs_vs_nifty": -2.39,
+      "close": 421.7,
+      "change_pct": -2.61,
+      "ema10": 431.48,
+      "ema20": 430.01,
+      "ema50": 428.64,
+      "sma200": 452.47,
+      "rel_vol": 0.9,
+      "dist_52w_pct": -23.95,
+      "rs_vs_nifty": -4.75,
       "setups": []
     },
     {
       "symbol": "VEDL",
-      "close": 243.0,
-      "change_pct": 0.27,
-      "ema10": 242.32,
-      "ema20": 243.71,
-      "ema50": 249.12,
-      "sma200": 370.9,
-      "rel_vol": 0.81,
-      "dist_52w_pct": -68.83,
-      "rs_vs_nifty": -16.71,
+      "close": 237.27,
+      "change_pct": -2.36,
+      "ema10": 241.4,
+      "ema20": 243.1,
+      "ema50": 248.66,
+      "sma200": 368.8,
+      "rel_vol": 0.72,
+      "dist_52w_pct": -69.56,
+      "rs_vs_nifty": -19.85,
       "setups": []
     },
     {
       "symbol": "ZYDUSLIFE",
-      "close": 1230.0,
-      "change_pct": 2.07,
-      "ema10": 1203.85,
-      "ema20": 1198.54,
-      "ema50": 1182.01,
-      "sma200": 1072.55,
-      "rel_vol": 1.71,
-      "dist_52w_pct": -2.89,
-      "rs_vs_nifty": -2.87,
+      "close": 1249.0,
+      "change_pct": 1.54,
+      "ema10": 1212.06,
+      "ema20": 1203.35,
+      "ema50": 1184.64,
+      "sma200": 1074.25,
+      "rel_vol": 1.42,
+      "dist_52w_pct": -1.39,
+      "rs_vs_nifty": 0.22,
       "setups": [
         "Stage 2 Uptrend",
         "Near 52W High"
